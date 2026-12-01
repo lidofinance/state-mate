@@ -992,7 +992,7 @@ l1:
         getModulesPaginated:
         getOwners:
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *extMellowSigner1
