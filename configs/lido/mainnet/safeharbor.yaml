@@ -172,6 +172,24 @@ misc:
           - ["0xaC4Aae7123248684C405A4b0038C1560EC7fE018", 2] # Lido V3 ValidatorConsolidationRequests
           - ["0x5DB427080200c235F2Ae8Cd17A7be87921f7AD6c", 2] # Lido V3 LazyOracle (proxy)
           - ["0x881dAd714679A6FeaA636446A0499101375A365c", 2] # GateSeal (VaultHub and PredepositGuarantee)
+          - ["0x026a770badc7126c7252Ef8d407E5b9C56147491", 2] # Lido Lend / LidoLend
+          - ["0x85378a1073E8f338e11A97E090E47e2F0FdD3D5a", 2] # Lido Lend / LidoLendOwner
+          - ["0x81B7cC9523B30429110282d90db2fa90ff443d91", 2] # Lido Lend / IrmRouter
+          - ["0xf6f1565F4fD3d29E6bDAb86764A50BCde381422f", 2] # Lido Lend / AdaptiveCurveIrm
+          - ["0xE7ce129Eb67970C4d71e1456ad50f84B43C35496", 2] # Lido Lend / IrmConfigFactory
+          - ["0xBe1C1eaBda3eD8a93D3CE3246cf4EeF8111c76C7", 2] # Lido Lend / LidoLendMarketFactory
+          - ["0xC3C241bC213EF3ba16234A7c689999209cE515D7", 2] # Lido Lend / RiskStewardDashboard
+          - ["0x0056b888E90a1b783311351B54B782dE5de61e87", 2] # Lido Lend / Bundler3
+          - ["0x0C6151F0205A6Edf143b42C4f7B4E97a8f099260", 2] # Lido Lend / EthereumGeneralAdapter1
+          - ["0xb1A64663B5390Ecf1a582df7e19d0a6753d1B84A", 2] # Lido Lend / LidoLendVaultAdapter
+          - ["0xd0A81A130a303237d338A0b5835edcB011Ab3afd", 2] # Lido Lend / CircuitBreaker
+          - ["0xAd28EFa8f2ef56a68b0Eb6836f4aE1d2D6459Ecd", 2] # Lido Lend / MorphoExitBook
+          - ["0x0d2580e4c9b20507eDFAeFC7777d760F12Ad55D4", 2] # Lido Lend / Erc4626ExitBook
+          - ["0xCF1B266d320CA9c0d4e13eF2C46465962F040e88", 2] # Lido Lend / LidoLendMarketController
+          - ["0xd8765FA896be3D30A49B9a7d95453E34E2c7A056", 2] # Lido Lend / LidoLendERC4626
+          - ["0xc8a8CBBF4c55980F85332fD8470DF0fC52d690aC", 2] # Lido Lend / GuardianSignals
+          - ["0x20a078F9940dC05C46De4153D1bCbd54D2b5b151", 2] # Lido Lend / WstEthRateOracle
+          - ["0x6076f89f5Cd68c526C73eA1F730d9ce8f05301a6", 2] # Lido Lend / AdaptiveCurveConfig
         - "eip155:1"
     # Bounty terms: [bountyPercentage, bountyCapUSD, retainable, identity, diligenceRequirements, aggregateBountyCapUSD]
     - - 10
