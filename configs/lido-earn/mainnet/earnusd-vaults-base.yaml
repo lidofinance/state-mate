@@ -901,7 +901,7 @@ l1:
         *CALLER_ROLE : [*curator]
         *PULL_LIQUIDITY_ROLE : [*curator]
         *PUSH_LIQUIDITY_ROLE : [*curator]
-        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController] # WARN: mellow_deployer must renounce this
+        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController]
         *SUBMIT_REPORTS_ROLE : [*earnUSDe_oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*earnUSDe_oracleSubmitter]
         # Unused roles (verify 0 members)
@@ -969,7 +969,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: *ZERO_BYTES32
+        merkleRoot: "0xa34787a0847482aa003a4b62ca9df9bea3cea375dcdda8b1b9a74af4e49794ee"
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
