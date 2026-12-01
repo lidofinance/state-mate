@@ -398,6 +398,7 @@ l1:
         *REMOVE_QUEUE_ROLE : []
         *SET_HOOK_ROLE : []
         *SET_QUEUE_LIMIT_ROLE : []
+        # WARN: the timelock does not hold the next two roles, so the pausers have no pause to execute
         *SET_FLAGS_ROLE : []
         *SET_QUEUE_STATUS_ROLE : []
 
@@ -764,8 +765,6 @@ l1:
     # === Admin Multisigs ===
     # =============================================
 
-    # WARN: at Arc block 34120324, LidoPauser has no code. Its owners and
-    # threshold below remain the expected launch state.
     proxyAdmin_multisig:
       name: SafeL2
       address: *proxyAdmin
@@ -887,6 +886,8 @@ l1:
         nonce:
         signedMessages:
 
+    # WARN: at Arc block 34120324, LidoPauser has no code. Its owners and
+    # threshold below remain the expected launch state.
     lidoPauser_multisig:
       name: SafeL2
       address: *lidoPauser
