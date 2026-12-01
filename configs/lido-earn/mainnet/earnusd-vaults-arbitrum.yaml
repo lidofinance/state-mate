@@ -396,6 +396,7 @@ l1:
         *REMOVE_QUEUE_ROLE : []
         *SET_HOOK_ROLE : []
         *SET_QUEUE_LIMIT_ROLE : []
+        # WARN: the timelock does not hold the next two roles, so the pausers have no pause to execute
         *SET_FLAGS_ROLE : []
         *SET_QUEUE_STATUS_ROLE : []
 
