@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/main-schema.json
+# Expected state after Voting and DG execution of lidofinance/scripts PR #699.
 ---
 deployed:
   l1:
     # --- Core protocol ---
     - &lidoLocator "0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb"
-    - &lidoLocatorImplAddress "0xF2Ffb952e129a63F0614Ff87126E1d4a494A2313"
-    - &lidoLocatorEdfImplAddress "0x60E09F1791F1168d0450E4F100616B4a3F95119C"
+    - &lidoLocatorImplAddress "0x60E09F1791F1168d0450E4F100616B4a3F95119C"
     - &lido "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
     - &lidoImplAddress "0x028271E30a695c0527A0C50cA30603feD004cDb0"
     - &wstETH "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
@@ -13,8 +13,7 @@ deployed:
     - &eip712StETH "0x8F73e4C2A6D852bb4ab2A45E6a9CF5715b3228B7"
     - &stakingRouter "0xFdDf38947aFB03C621C71b06C9C70bce73f12999"
     - &stakingRouterImplAddress "0xDD76927045435C7605cf6f5F978cfb8CABDb5F80"
-    - &depositSecurityModule "0xF573E9E3de1f86B085417ab294f56E7920B4e9Be"
-    - &depositSecurityModuleV5 "0x39BB5d491e98A44D1bfe8047A737a81E296a63E0"
+    - &depositSecurityModule "0x39BB5d491e98A44D1bfe8047A737a81E296a63E0"
     - &executionLayerRewardsVault "0x388C818CA8B9251b393131C08a736A67ccB19297"
     - &withdrawalQueueERC721 "0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1"
     - &withdrawalQueueERC721ImplAddress "0xE42C659Dc09109566720EA8b2De186c2Be7D94D9"
@@ -36,6 +35,8 @@ deployed:
     - &consolidationBusImplAddress "0xFfDe8Acab9D7037f29198Ad03ad6d05bac8B0a2E"
     - &consolidationMigrator "0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7"
     - &consolidationMigratorImplAddress "0x6Fb4c152F092373dD71f0C07C83c1E77406599aB"
+    - &consolidationMigratorCMv2 "0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+    - &consolidationMigratorCMv2ImplAddress "0x5D2DDD6817180c2135b4652503bD555c2d3Bb392"
     - &beaconChainDepositor "0xf98AC162eAB766bDB9507c3584c00C535B8F6216"
     - &srLib "0xc0be9942Fd8f54aB126A5F0Ba649A90049ccad14"
 
@@ -119,9 +120,29 @@ deployed:
     - &csHashConsensus "0x71093efF8D8599b5fA340D665Ad60fA7C80688e4"
     - &csIdentifiedDVTClusterGate "0xa12760721A72A7199aB38059DA6690b9Cd4ed7B8"
 
+    # --- CSM 0x02 ---
+    - &csm0x02PermissionlessGate "0x78e36353FE904c3685585D9F3204D4aAcb3Ad506"
+    - &csm0x02Module "0x792Cd25e4aE3578375031FB55e048E163A804F7B"
+    - &csm0x02ModuleImpl "0xF66826CeFDD4F163f1e8bfB6c0b6808744264d46"
+    - &csm0x02Accounting "0x3696dDd942A9e156F5D4728505D1b9a32dCef900"
+    - &csm0x02AccountingImpl "0x1e262530C7d142b2d1C113C11778294cc662874C"
+    - &csm0x02ParametersRegistry "0x5352b3d8274933c72dC774DccCD12B7301EdBfD7"
+    - &csm0x02ParametersRegistryImpl "0x122E385434Eb5dD0a2a1EdF7b3b13e369C730E6e"
+    - &csm0x02FeeDistributor "0x122CdeDD0da630B555050976052C262EA25f8335"
+    - &csm0x02FeeDistributorImpl "0x4e939B8c69e53900b2330A8C68e29953118Ca1C7"
+    - &csm0x02Verifier "0x69b4C32a43565e768794D41b4A265F86dE61b861"
+    - &csm0x02FeeOracle "0x0fB5EC09Cc975d8E1aF43063e51882798814f311"
+    - &csm0x02FeeOracleImpl "0x607cBd562f83736BB258FC50b6d0ceB323471Ff9"
+    - &csm0x02HashConsensus "0xd5a965FAab2d02D3cC2286A9da42d09F0F2aE210"
+    - &csm0x02Strikes "0x89bd84481F7679732EADDF7d99d02ABD8309df65"
+    - &csm0x02StrikesImpl "0x855ead6778b1162bdB728e4613Af852cb2eb73c4"
+    - &csm0x02Ejector "0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
+    - &csm0x02ExitPenalties "0xa96021Eff64E8FE927424C77902c56C4F17d10A5"
+    - &csm0x02ExitPenaltiesImpl "0x5131f7f71C69b25AE320457d5543Ae0A26e4A7c2"
+
     # --- CMv2 ---
     - &curatedModule "0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1"
-    - &curatedModuleImpl "0x959fc67fe53c8a6c7a1aed73430aa07a36ed9337"
+    - &curatedModuleImpl "0x02bEFd784c6C382a021774472563671Ae23980C0"
     - &curatedAccounting "0x2F91e3A8C5d6593bf4F8403fCfeCcd62dF59f6F6"
     - &curatedAccountingImpl "0xB41F5d2721906b3BE4fC7ae08261266C801076C2"
     - &curatedFeeDistributor "0x367d23c756599c20DCc8D6943F4976E8F88D60d7"
@@ -138,7 +159,7 @@ deployed:
     - &curatedMetaRegistryImpl "0x6d852907463496622bb5FE5bc55cc30C4682E10e"
     - &curatedValidatorStrikes "0xf4618370a1fBf46905B16C10817c8CFaD924D6db"
     - &curatedValidatorStrikesImpl "0x239Ee6ab18fB06370ad53Ce05097B32208fB0a30"
-    - &curatedVerifier "0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
+    - &curatedVerifier "0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
     - &professionalOperatorGate "0x6093EFA6B5E2FF3be54d1c895c9deA932805c49F"
     - &professionalTrustedOperatorGate "0x8c002c6eE10cf8adb78D1F9EB2e134FdaF8A7C1a"
     - &publicGoodOperatorGate "0x207798e6fD1aa7Ee8a63782A64c959cD6727b78C"
@@ -163,6 +184,9 @@ deployed:
     - &curatedModuleCommittee "0x2570e0b22AD904501dfB0d49575991ACB801dD91"
 
 deployed-aux:
+  # Former DSM; used only to assert that its unvetting role was revoked.
+  - &depositSecurityModuleV4 "0xF573E9E3de1f86B085417ab294f56E7920B4e9Be"
+
   # DSM v5 guardian DelegationContracts.
   # https://research.lido.fi/t/lip-37-execution-delegation-framework-edf
   - &dsmGuardianLidoDevTeam "0x915F0Fa50E1af761B113b41c79ab33Bf4734C36E"
@@ -171,6 +195,7 @@ deployed-aux:
   - &dsmGuardianBlockscape "0xDc1579636686C082fc3b00B9EB25259A110D0C44"
   - &dsmGuardianStakefish "0x031E597BcF680f1f2293b119b4b2B14096B15497"
   - &dsmGuardianStakely "0x6A22d74a816662078f2371A7138E7614874cd61d"
+  - &depositorDelegation "0x6Aa249bA53A3abcaC52F91146583B3eE2Ee4C7F5"
 
 misc:
   - &resealManager "0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
@@ -292,16 +317,17 @@ misc:
   - &HC_CM_FAST_LANE 300 # https://github.com/lidofinance/staking-modules/blob/4d3de6658499e1c1774951780a97d7ae25ca18b8/script/curated/DeployMainnet.s.sol#L21
   - &HC_CM_FRAME_EPOCHS 3150 # https://github.com/lidofinance/staking-modules/blob/4d3de6658499e1c1774951780a97d7ae25ca18b8/script/curated/DeployMainnet.s.sol#L22
   - &HASH_CONSENSUS_QUORUM 5
+  # PR #682 replaces each EOA with its EDF holder, using swap-and-pop removal.
   - &HASH_CONSENSUS_MEMBERS [
-      "0x73181107c8D9ED4ce0bbeF7A0b4ccf3320C41d12", # Instadapp
-      "0x4118DAD7f348A4063bD15786c299De2f3B1333F3", # Caliber
-      "0x404335BcE530400a5814375E7Ec1FB55fAff3eA2", # Staking Facilities
-      "0x8dB977C13CAA938BC58464bFD622DF0570564b78", # Chorus One
-      "0x007DE4a5F7bc37E2F26c0cb2E8A95006EE9B89b5", # P2P
-      "0xc79F702202E3A6B0B6310B537E786B9ACAA19BAf", # Chainlayer
-      "0x61c91ECd902EB56e314bB2D5c5C07785444Ea1c8", # bloXroute
-      "0xe57B3792aDCc5da47EF4fF588883F0ee0c9835C9", # MatrixedLink
-      "0x042a9e5acCfa17e28300F1b5967f20891E973922", # Stakefish
+      "0xC4f2704273598d51A0ec76A31C12553ec8f5A891", # MatrixedLink
+      "0xE75A431A98487DC69A14Bdd13d858E3238e9C1b3", # Instadapp
+      "0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d", # Caliber
+      "0xc7442d4d8F3FfEa0fA4a18Ad3062c8137cE21749", # Staking Facilities
+      "0x56B3eA8016Da18C6E8CD8135492d242F0dE0DBBC", # Chorus One
+      "0x4E3F2DEeb59eB9a205D82D17647b3e56422e0FEe", # P2P
+      "0xd524101C3c40f71Fce7B9312D299603880a06Bdb", # Chainlayer
+      "0x99Cd2EF33040879D40BBC77Df81863D97f13C64d", # bloXroute
+      "0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f", # Stakefish
     ]
 
   # --- Node/operator limits ---
@@ -322,7 +348,7 @@ misc:
 
   # --- Contract versions/counts ---
   - &STAKING_ROUTER_VERSION 4
-  - &STAKING_MODULES_COUNT 4 # Curated, sDVT, CSM, CMv2
+  - &STAKING_MODULES_COUNT 5 # Curated, sDVT, CSM, CMv2, CSM 0x02
   - &BURNER_VERSION 1
 
   # --- Misc Limits ---
@@ -418,7 +444,6 @@ misc:
   - &CURATED_TRUSTED_BOND_CURVE_WEIGHT 100000
   - &CURATED_UNTRUSTED_BOND_CURVE_WEIGHT 50000
 
-  - &CURATED_MIN_WITHDRAWAL_RATIO 9950
   # --- SRv3 upgrade ---
   # System predeploys
   # EIP-7002 withdrawal requests
@@ -462,8 +487,8 @@ misc:
   - &CONSOLIDATIONS_PER_FRAME 1
   - &FRAME_DURATION_IN_SEC 30
 
-  # Lido deposits reserve target (Lido finalizeUpgrade_v4 param in the SRv3 upgrade vote)
-  - &LIDO_DEPOSITS_RESERVE_TARGET 1500000000000000000000 # 1500 ETH
+  # Lido deposits reserve target
+  - &LIDO_DEPOSITS_RESERVE_TARGET "512000000000000000000" # 512 ETH
 
   # StakingRouter global per-block top-up cap (StakingRouter finalizeUpgrade_v4 param, LIP-35)
   - &MAX_TOP_UP_PER_BLOCK_GWEI 3200000000000 # 3200 ETH
@@ -473,7 +498,7 @@ misc:
   - &safeSingleton_1_3_0 "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552"
 
 eoa:
-  # Lido depositor bot; holds TOP_UP_ROLE on the TopUpGateway
+  # Former direct TOP_UP_ROLE holder; the role now belongs to depositorDelegation.
   # https://research.lido.fi/t/proposal-to-refund-money-spent-on-deposits-on-ethereum-to-the-dev-team/1882
   - &depositorBot "0xF82aC5937A20dC862F9bc0668779031E06000f17"
 
@@ -663,6 +688,7 @@ roles:
   - &SM_SET_OPERATOR_INFO_ROLE "0xa5d637221c1b6367879c2d833ce35c3f9149e645ec28f1c21dd81f6fec2344a7"
   - &SM_MANAGE_TOP_UP_QUEUE_ROLE "0x81511e3a8c7e2b344d3617cf758c2d428c80221db07b6540fad6be6136fbfd6f"
   - &SM_REWIND_TOP_UP_QUEUE_ROLE "0x97bfc32813cbc510bc652b4e968b6ba148512936cf0e860c71c2823d4a88990d"
+  - &SM_ENABLE_TOP_UP_ALLOCATION_ROLE "0xf541c17eb0542b50d1f6df03622f7d9ab80d01dffb50bbd033a4dd4c57f09889"
 
   # --- SRv3 upgrade ---
   # Common (Lido, VEBO, ConsolidationGateway, TopUpGateway)
@@ -779,51 +805,6 @@ l1:
           - *withdrawalQueueERC721
           - *withdrawalVault
         depositSecurityModule: *depositSecurityModule
-        elRewardsVault: *executionLayerRewardsVault
-        lido: *lido
-        operatorGrid: *operatorGrid
-        oracleDaemonConfig: *oracleDaemonConfig
-        oracleReportComponents:
-          - *accountingOracle
-          - *oracleReportSanityChecker
-          - *burner
-          - *withdrawalQueueERC721
-          - *tokenRateNotifier
-          - *stakingRouter
-          - *vaultHub
-        oracleReportSanityChecker: *oracleReportSanityChecker
-        postTokenRebaseReceiver: *tokenRateNotifier
-        predepositGuarantee: *predepositGuarantee
-        lazyOracle: *lazyOracle
-        topUpGateway: *topUpGateway
-        triggerableWithdrawalsGateway: *triggerableWithdrawalsGateway
-        validatorExitDelayVerifier: *validatorExitDelayVerifier
-        vaultFactory: *stakingVaultFactory
-        stakingRouter: *stakingRouter
-        treasury: *aragonAgent
-        validatorsExitBusOracle: *validatorsExitBusOracle
-        vaultHub: *vaultHub
-        withdrawalQueue: *withdrawalQueueERC721
-        withdrawalVault: *withdrawalVault
-        wstETH: *wstETH
-
-    # EDF candidate implementation; the active proxy above remains unchanged until governance.
-    lidoLocatorEdf:
-      name: LidoLocator
-      address: *lidoLocatorEdfImplAddress
-      checks:
-        accounting: *accounting
-        accountingOracle: *accountingOracle
-        burner: *burner
-        consolidationGateway: *consolidationGateway
-        coreComponents:
-          - *executionLayerRewardsVault
-          - *oracleReportSanityChecker
-          - *stakingRouter
-          - *aragonAgent
-          - *withdrawalQueueERC721
-          - *withdrawalVault
-        depositSecurityModule: *depositSecurityModuleV5
         elRewardsVault: *executionLayerRewardsVault
         lido: *lido
         operatorGrid: *operatorGrid
@@ -1079,17 +1060,34 @@ l1:
         getDepositAllocations: null
         getModuleValidatorsBalance: null
         getNodeOperatorDigests: null
-        getNodeOperatorSummary: null
+        getNodeOperatorSummary:
+          - args: [1, 21] # PR #689 vote item 1.15: CMv1 operator 21, target limit 0, soft mode
+            result: [1, 0, null, null, null, null, null, null]
+          - args: [4, 6] # PR #689 vote item 1.16: CMv2 operator 6, target limit 0, soft mode
+            result: [1, 0, null, null, null, null, null, null]
         getRoleAdmin: null
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
         getStakingFeeAggregateDistribution: null
         getStakingFeeAggregateDistributionE4Precision: null
-        getStakingModule: null
+        getStakingModule:
+          - args: [1]
+            result:
+              [1, *nodeOperatorsRegistry, 350, 650, 0, 0, "curated-onchain-v1", null, null, null, 0, 150, 25, 1, null]
+          - args: [2]
+            result: [2, *simpleDvt, 800, 200, 430, 0, "SimpleDVT", null, null, null, 478, 150, 25, 1, null]
+          - args: [3]
+            result: [3, *csModule, 600, 400, 900, 0, "Community Staking", null, null, null, 1080, 30, 25, 1, null]
+          - args: [4]
+            result:
+              [4, *curatedModule, 400, 600, 10000, 0, "curated-onchain-v2", null, null, null, 10000, 100, 75, 2, null]
+          - args: [5]
+            result:
+              [5, *csm0x02Module, 200, 800, 50, 0, "Community Staking 0x02", null, null, null, 240, 30, 25, 2, null]
         getStakingModuleActiveValidatorsCount: null
         getStakingModuleDigests: null
-        getStakingModuleIds: null
+        getStakingModuleIds: [1, 2, 3, 4, 5]
         getStakingModuleIsActive: null
         getStakingModuleIsDepositsPaused: null
         getStakingModuleIsStopped: null
@@ -1108,7 +1106,9 @@ l1:
         getStakingRewardsDistribution: null
         getTotalFeeE4Precision: null
         getTotalModulesValidatorsBalance: null
-        hasRole: null
+        hasRole:
+          - args: [*STAKING_MODULE_UNVETTING_ROLE, *depositSecurityModuleV4]
+            result: false
         hasStakingModule: null
         supportsInterface: null
         validateReportValidatorBalancesByStakingModule: null
@@ -1196,38 +1196,6 @@ l1:
     depositSecurityModule:
       name: DepositSecurityModule
       address: *depositSecurityModule
-      checks:
-        # Prefixes = keccak256(keccak256("lido.DepositSecurityModule.<TAG>") ++ uint256(chainId) ++ dsmAddress),
-        # verified for chainId 1 and this DSM address
-        ATTEST_MESSAGE_PREFIX: "0x683df20ff74dc438e214ff44087d5e4b6ccf03b21e7f1ba074459a5212abd912"
-        DEPOSIT_CONTRACT: *depositContract
-        PAUSE_MESSAGE_PREFIX: "0xe3fb87228adf6fbdd12dc1496751f0251453f29ac84ebbd3a699461b51f1de7b"
-        STAKING_ROUTER: *stakingRouter
-        UNVET_MESSAGE_PREFIX: "0x90b2d3a4cbdc8a60c14ccf87f2bd90a9881cef5bd52d5bf4b3ec48497f97d06e"
-        VERSION: 4
-        getGuardianIndex: null
-        getGuardianQuorum: 4
-        getGuardians:
-          # https://docs.lido.fi/holders/lido-council-daemon#mainnet-members
-          [
-            "0x5fd0dDbC3351d009eb3f88DE7Cd081a614C519F1", # Lido dev team
-            "0x7912Fa976BcDe9c2cf728e213e892AD7588E6AaF", # Blockscape
-            "0x6d22aE126eB2c37F67a1391B37FF4f2863e61389", # Kiln
-            "0xf82D88217C249297C6037BA77CE34b3d8a90ab43", # Staking Facilities
-            "0xa56b128Ea2Ea237052b0fA2a96a387C0E43157d8", # P2P
-            "0x4B87F16B8d32cb5a859a4C48a88edB5adBe3498E", # Stakefish
-          ]
-        getLastDepositBlock: null
-        getMaxOperatorsPerUnvetting: 200
-        getOwner: *aragonAgent
-        getPauseIntentValidityPeriodBlocks: 6646
-        isDepositsPaused: false
-        isGuardian: null
-        isMinDepositDistancePassed: null
-
-    depositSecurityModuleV5:
-      name: DepositSecurityModule
-      address: *depositSecurityModuleV5
       checks:
         # keccak256(keccak256("lido.DepositSecurityModule.<TAG>_MESSAGE") ++ uint256(1) ++ dsmAddress).
         ATTEST_MESSAGE_PREFIX: "0x3348689a23b894997fda00331dfedcb1c416ef8624150ccef065758e2cc043b2"
@@ -1463,7 +1431,7 @@ l1:
         supportsInterface: null
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
-        *REQUEST_BURN_MY_STETH_ROLE : [*csAccounting, *curatedAccounting]
+        *REQUEST_BURN_MY_STETH_ROLE : [*csAccounting, *curatedAccounting, *csm0x02Accounting]
         *REQUEST_BURN_SHARES_ROLE : [*accounting]
       implementationChecks:
         DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
@@ -2545,6 +2513,587 @@ l1:
         *MANAGE_MEMBERS_AND_QUORUM_ROLE : [*aragonAgent]
         *MANAGE_REPORT_PROCESSOR_ROLE : []
 
+    # --- CSM 0x02 ---
+    csm0x02Module:
+      name: CSModule
+      address: *csm0x02Module
+      proxyName: OssifiableProxy
+      implementation: *csm0x02ModuleImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02ModuleImpl
+        proxy__getIsOssified: false
+      checks:
+        ACCOUNTING: *csm0x02Accounting
+        EXIT_PENALTIES: *csm0x02ExitPenalties
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        LIDO_LOCATOR: *lidoLocator
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        STETH: *lido
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        CREATE_NODE_OPERATOR_ROLE: *SM_CREATE_NODE_OPERATOR_ROLE
+        MANAGE_TOP_UP_QUEUE_ROLE: *SM_MANAGE_TOP_UP_QUEUE_ROLE
+        OPERATOR_ADDRESSES_ADMIN_ROLE: *SM_OPERATOR_ADDRESSES_ADMIN_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        REPORT_GENERAL_DELAYED_PENALTY_ROLE: *SM_REPORT_GENERAL_DELAYED_PENALTY_ROLE
+        REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE: *SM_REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE
+        REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE: *SM_REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        REWIND_TOP_UP_QUEUE_ROLE: *SM_REWIND_TOP_UP_QUEUE_ROLE
+        SETTLE_GENERAL_DELAYED_PENALTY_ROLE: *SM_SETTLE_GENERAL_DELAYED_PENALTY_ROLE
+        STAKING_ROUTER_ROLE: *STAKING_ROUTER_ROLE
+        VERIFIER_ROLE: *SM_VERIFIER_ROLE
+        getInitializedVersion: 3
+        getType: *CSM_TYPE
+        getTopUpQueue: [true, 32, null, null]
+        getResumeSinceTimestamp: null
+        isPaused: false
+        depositQueueItem: null
+        depositQueuePointers: null
+        exitDeadlineThreshold: null
+        getActiveNodeOperatorsCount: null
+        getKeyAllocatedBalances: null
+        getKeyConfirmedBalances: null
+        getKeysForTopUp: null
+        getNodeOperator: null
+        getNodeOperatorBalance: null
+        getNodeOperatorDepositInfoToUpdateCount: null
+        getNodeOperatorIds: null
+        getNodeOperatorIsActive: null
+        getNodeOperatorManagementProperties: null
+        getNodeOperatorNonWithdrawnKeys: null
+        getNodeOperatorOwner: null
+        getNodeOperatorSummary: null
+        getNodeOperatorsCount: null
+        getNonce: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        getSigningKeys: null
+        getSigningKeysWithSignatures: null
+        getStakingModuleSummary: null
+        getTopUpQueueItem: null
+        getTotalModuleStake: null
+        hasRole: null
+        isValidatorExitDelayPenaltyApplicable: null
+        isValidatorSlashed: null
+        isValidatorWithdrawn: null
+        onExitedAndStuckValidatorsCountsUpdated: null
+        onWithdrawalCredentialsChanged: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_CREATE_NODE_OPERATOR_ROLE : [*csm0x02PermissionlessGate]
+        *SM_MANAGE_TOP_UP_QUEUE_ROLE : []
+        *SM_OPERATOR_ADDRESSES_ADMIN_ROLE : []
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RECOVERER_ROLE : []
+        *SM_REPORT_GENERAL_DELAYED_PENALTY_ROLE : [*csmCommittee]
+        *SM_REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE : [*csm0x02Verifier]
+        *SM_REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE : [*evmScriptExecutor]
+        *SM_RESUME_ROLE : [*resealManager]
+        *SM_REWIND_TOP_UP_QUEUE_ROLE : [*csmCommittee]
+        *SM_SETTLE_GENERAL_DELAYED_PENALTY_ROLE : [*evmScriptExecutor]
+        *STAKING_ROUTER_ROLE : [*stakingRouter]
+        *SM_VERIFIER_ROLE : [*csm0x02Verifier]
+      implementationChecks:
+        ACCOUNTING: *csm0x02Accounting
+        EXIT_PENALTIES: *csm0x02ExitPenalties
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        LIDO_LOCATOR: *lidoLocator
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        STETH: *lido
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        CREATE_NODE_OPERATOR_ROLE: *SM_CREATE_NODE_OPERATOR_ROLE
+        MANAGE_TOP_UP_QUEUE_ROLE: *SM_MANAGE_TOP_UP_QUEUE_ROLE
+        OPERATOR_ADDRESSES_ADMIN_ROLE: *SM_OPERATOR_ADDRESSES_ADMIN_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        REPORT_GENERAL_DELAYED_PENALTY_ROLE: *SM_REPORT_GENERAL_DELAYED_PENALTY_ROLE
+        REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE: *SM_REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE
+        REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE: *SM_REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        REWIND_TOP_UP_QUEUE_ROLE: *SM_REWIND_TOP_UP_QUEUE_ROLE
+        SETTLE_GENERAL_DELAYED_PENALTY_ROLE: *SM_SETTLE_GENERAL_DELAYED_PENALTY_ROLE
+        STAKING_ROUTER_ROLE: *STAKING_ROUTER_ROLE
+        VERIFIER_ROLE: *SM_VERIFIER_ROLE
+
+    csm0x02Accounting:
+      name: Accounting
+      address: *csm0x02Accounting
+      proxyName: OssifiableProxy
+      implementation: *csm0x02AccountingImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02AccountingImpl
+        proxy__getIsOssified: false
+      checks:
+        BURNER: *burner
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        DEFAULT_BOND_CURVE_ID: 0
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        LIDO: *lido
+        LIDO_LOCATOR: *lidoLocator
+        MANAGE_BOND_CURVES_ROLE: *SM_MANAGE_BOND_CURVES_ROLE
+        MAX_BOND_LOCK_PERIOD: *DURATION_1_YEAR
+        MAX_FEE_SPLITS: 10
+        MIN_BOND_LOCK_PERIOD: *DURATION_28_DAYS
+        MODULE: *csm0x02Module
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SET_BOND_CURVE_ROLE: *SM_SET_BOND_CURVE_ROLE
+        WITHDRAWAL_QUEUE: *withdrawalQueueERC721
+        WSTETH: *wstETH
+        getCurvesCount: 1
+        getCurveInfo:
+          - args: [0]
+            result: [[[1, 32000000000000000000, 32000000000000000000], [2, 62000000000000000000, 30000000000000000000]]]
+        getBondLockPeriod: *DURATION_8_WEEKS
+        chargePenaltyRecipient: *aragonAgent
+        isPaused: false
+        getBond: null
+        getBondAmountByKeysCount: null
+        getBondAmountByKeysCountWstETH: null
+        getBondCurve: null
+        getBondCurveId: null
+        getBondDebt: null
+        getBondLockNonce: null
+        getBondShares: null
+        getBondSummary: null
+        getBondSummaryShares: null
+        getClaimableBondShares: null
+        getClaimableRewardsAndBondShares: null
+        getCustomRewardsClaimer: null
+        getFeeSplitTransfers: null
+        getFeeSplits: null
+        getInitializedVersion: null
+        getKeysCountByBondAmount: null
+        getLockedBond: null
+        getLockedBondInfo: null
+        getNodeOperatorBondInfo: null
+        getPendingSharesToSplit: null
+        getRequiredBondForNextKeys: null
+        getRequiredBondForNextKeysWstETH: null
+        getResumeSinceTimestamp: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        getUnbondedKeysCount: null
+        getUnbondedKeysCountToEject: null
+        hasRole: null
+        hasSplits: null
+        isLockExpired: null
+        supportsInterface: null
+        totalBondShares: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_MANAGE_BOND_CURVES_ROLE : []
+        *SM_SET_BOND_CURVE_ROLE : []
+        *SM_RECOVERER_ROLE : []
+        *SM_RESUME_ROLE : [*resealManager]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+      implementationChecks:
+        BURNER: *burner
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        DEFAULT_BOND_CURVE_ID: 0
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        LIDO: *lido
+        LIDO_LOCATOR: *lidoLocator
+        MANAGE_BOND_CURVES_ROLE: *SM_MANAGE_BOND_CURVES_ROLE
+        MAX_BOND_LOCK_PERIOD: *DURATION_1_YEAR
+        MAX_FEE_SPLITS: 10
+        MIN_BOND_LOCK_PERIOD: *DURATION_28_DAYS
+        MODULE: *csm0x02Module
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SET_BOND_CURVE_ROLE: *SM_SET_BOND_CURVE_ROLE
+        WITHDRAWAL_QUEUE: *withdrawalQueueERC721
+        WSTETH: *wstETH
+        isPaused: false
+        totalBondShares: 0
+
+    csm0x02ParametersRegistry:
+      name: ParametersRegistry
+      address: *csm0x02ParametersRegistry
+      proxyName: OssifiableProxy
+      implementation: *csm0x02ParametersRegistryImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02ParametersRegistryImpl
+        proxy__getIsOssified: false
+      checks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        MANAGE_CURVE_PARAMETERS_ROLE: *SM_MANAGE_CURVE_PARAMETERS_ROLE
+        MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE: *SM_MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE
+        MANAGE_KEYS_LIMIT_ROLE: *SM_MANAGE_KEYS_LIMIT_ROLE
+        MANAGE_PERFORMANCE_PARAMETERS_ROLE: *SM_MANAGE_PERFORMANCE_PARAMETERS_ROLE
+        MANAGE_QUEUE_CONFIG_ROLE: *SM_MANAGE_QUEUE_CONFIG_ROLE
+        MANAGE_REWARD_SHARE_ROLE: *SM_MANAGE_REWARD_SHARE_ROLE
+        MANAGE_VALIDATOR_EXIT_PARAMETERS_ROLE: *SM_MANAGE_VALIDATOR_EXIT_PARAMETERS_ROLE
+        QUEUE_LOWEST_PRIORITY: *QUEUE_LOWEST_PRIORITY
+        defaultAllowedExitDelay: *DEFAULT_ALLOWED_EXIT_DELAY
+        defaultBadPerformancePenalty: *DEFAULT_BAD_PERFORMANCE_PENALTY
+        defaultExitDelayFee: *DEFAULT_EXIT_DELAY_FEE
+        defaultGeneralDelayedPenaltyAdditionalFine: *DEFAULT_GENERAL_DELAYED_PENALTY_ADDITIONAL_FINE
+        defaultKeyRemovalCharge: *DEFAULT_KEY_REMOVAL_CHARGE
+        defaultKeysLimit: *MAX_UINT256
+        defaultMaxElWithdrawalRequestFee: *DEFAULT_MAX_EL_WITHDRAWAL_REQUEST_FEE
+        defaultPerformanceCoefficients: *defaultPerformanceCoefficients
+        defaultPerformanceLeeway: *DEFAULT_PERFORMANCE_LEEWAY
+        defaultQueueConfig: *defaultQueueConfig
+        defaultRewardShare: 10000
+        defaultStrikesParams: *defaultStrikesParams
+        getInitializedVersion: 3
+        getAllowedExitDelay: null
+        getBadPerformancePenalty: null
+        getCurveParameters: null
+        getElRewardsStealingAdditionalFine: null
+        getExitDelayFee: null
+        getExitDelayPenalty: null
+        getGeneralDelayedPenaltyAdditionalFine: null
+        getKeyRemovalCharge: null
+        getKeysLimit: null
+        getMaxElWithdrawalRequestFee: null
+        getMaxWithdrawalRequestFee: null
+        getPerformanceCoefficients: null
+        getPerformanceLeewayData: null
+        getQueueConfig: null
+        getRewardShareData: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        getStrikesParams: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_MANAGE_CURVE_PARAMETERS_ROLE : []
+        *SM_MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE : [*csmCommittee]
+        *SM_MANAGE_KEYS_LIMIT_ROLE : []
+        *SM_MANAGE_PERFORMANCE_PARAMETERS_ROLE : []
+        *SM_MANAGE_QUEUE_CONFIG_ROLE : []
+        *SM_MANAGE_REWARD_SHARE_ROLE : []
+        *SM_MANAGE_VALIDATOR_EXIT_PARAMETERS_ROLE : []
+      implementationChecks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        MANAGE_CURVE_PARAMETERS_ROLE: *SM_MANAGE_CURVE_PARAMETERS_ROLE
+        MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE: *SM_MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE
+        MANAGE_KEYS_LIMIT_ROLE: *SM_MANAGE_KEYS_LIMIT_ROLE
+        MANAGE_PERFORMANCE_PARAMETERS_ROLE: *SM_MANAGE_PERFORMANCE_PARAMETERS_ROLE
+        MANAGE_QUEUE_CONFIG_ROLE: *SM_MANAGE_QUEUE_CONFIG_ROLE
+        MANAGE_REWARD_SHARE_ROLE: *SM_MANAGE_REWARD_SHARE_ROLE
+        MANAGE_VALIDATOR_EXIT_PARAMETERS_ROLE: *SM_MANAGE_VALIDATOR_EXIT_PARAMETERS_ROLE
+        QUEUE_LOWEST_PRIORITY: *QUEUE_LOWEST_PRIORITY
+
+    csm0x02FeeOracle:
+      name: FeeOracle
+      address: *csm0x02FeeOracle
+      proxyName: OssifiableProxy
+      implementation: *csm0x02FeeOracleImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02FeeOracleImpl
+        proxy__getIsOssified: false
+      checks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        GENESIS_TIME: *GENESIS_TIME
+        MANAGE_CONSENSUS_CONTRACT_ROLE: *ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE
+        MANAGE_CONSENSUS_VERSION_ROLE: *ORACLE_MANAGE_CONSENSUS_VERSION_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SECONDS_PER_SLOT: *SECONDS_PER_SLOT
+        STRIKES: *csm0x02Strikes
+        SUBMIT_DATA_ROLE: *ORACLE_SUBMIT_DATA_ROLE
+        getConsensusContract: *csm0x02HashConsensus
+        getConsensusVersion: 4
+        getContractVersion: 3
+        getResumeSinceTimestamp: null
+        isPaused: false
+        getConsensusReport: null
+        getLastProcessingRefSlot: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE : []
+        *ORACLE_MANAGE_CONSENSUS_VERSION_ROLE : []
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RECOVERER_ROLE : []
+        *SM_RESUME_ROLE : [*resealManager]
+        *ORACLE_SUBMIT_DATA_ROLE : []
+      implementationChecks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FEE_DISTRIBUTOR: *csm0x02FeeDistributor
+        GENESIS_TIME: *GENESIS_TIME
+        MANAGE_CONSENSUS_CONTRACT_ROLE: *ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE
+        MANAGE_CONSENSUS_VERSION_ROLE: *ORACLE_MANAGE_CONSENSUS_VERSION_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SECONDS_PER_SLOT: *SECONDS_PER_SLOT
+        STRIKES: *csm0x02Strikes
+        SUBMIT_DATA_ROLE: *ORACLE_SUBMIT_DATA_ROLE
+        getContractVersion: *MAX_UINT256
+        isPaused: false
+
+    csm0x02FeeDistributor:
+      name: FeeDistributor
+      address: *csm0x02FeeDistributor
+      proxyName: OssifiableProxy
+      implementation: *csm0x02FeeDistributorImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02FeeDistributorImpl
+        proxy__getIsOssified: false
+      checks:
+        ACCOUNTING: *csm0x02Accounting
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        ORACLE: *csm0x02FeeOracle
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        STETH: *lido
+        getInitializedVersion: 3
+        rebateRecipient: *aragonAgent
+        distributedShares: null
+        distributionDataHistoryCount: null
+        getFeesToDistribute: null
+        getHistoricalDistributionData: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        hashLeaf: null
+        logCid: null
+        pendingSharesToDistribute: null
+        supportsInterface: null
+        totalClaimableShares: null
+        treeCid: null
+        treeRoot: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_RECOVERER_ROLE : []
+      implementationChecks:
+        ACCOUNTING: *csm0x02Accounting
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        ORACLE: *csm0x02FeeOracle
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        STETH: *lido
+        getInitializedVersion: *MAX_UINT64
+        rebateRecipient: *ZERO_ADDRESS
+        pendingSharesToDistribute: 0
+        totalClaimableShares: 0
+        treeCid: ""
+        treeRoot: *ZERO_BYTES32
+
+    csm0x02ExitPenalties:
+      name: ExitPenalties
+      address: *csm0x02ExitPenalties
+      proxyName: OssifiableProxy
+      implementation: *csm0x02ExitPenaltiesImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02ExitPenaltiesImpl
+        proxy__getIsOssified: false
+      checks:
+        ACCOUNTING: *csm0x02Accounting
+        MODULE: *csm0x02Module
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        STRIKES: *csm0x02Strikes
+        STRIKES_EXIT_TYPE_ID: 1
+        VOLUNTARY_EXIT_TYPE_ID: 0
+        getExitPenaltyInfo: null
+        isValidatorExitDelayPenaltyApplicable: null
+      implementationChecks:
+        ACCOUNTING: *csm0x02Accounting
+        MODULE: *csm0x02Module
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        STRIKES: *csm0x02Strikes
+        STRIKES_EXIT_TYPE_ID: 1
+        VOLUNTARY_EXIT_TYPE_ID: 0
+
+    csm0x02Strikes:
+      name: ValidatorStrikes
+      address: *csm0x02Strikes
+      proxyName: OssifiableProxy
+      implementation: *csm0x02StrikesImpl
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *csm0x02StrikesImpl
+        proxy__getIsOssified: false
+      checks:
+        ACCOUNTING: *csm0x02Accounting
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        EXIT_PENALTIES: *csm0x02ExitPenalties
+        MODULE: *csm0x02Module
+        ORACLE: *csm0x02FeeOracle
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        ejector: *csm0x02Ejector
+        getInitializedVersion: 1
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        hashLeaf: null
+        supportsInterface: null
+        treeCid: null
+        treeRoot: null
+        verifyProof: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+      implementationChecks:
+        ACCOUNTING: *csm0x02Accounting
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        EXIT_PENALTIES: *csm0x02ExitPenalties
+        MODULE: *csm0x02Module
+        ORACLE: *csm0x02FeeOracle
+        PARAMETERS_REGISTRY: *csm0x02ParametersRegistry
+        ejector: *ZERO_ADDRESS
+        getInitializedVersion: *MAX_UINT64
+        treeCid: ""
+        treeRoot: *ZERO_BYTES32
+
+    csm0x02PermissionlessGate:
+      name: PermissionlessGate
+      address: *csm0x02PermissionlessGate
+      checks:
+        CURVE_ID: 0
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        MODULE: *csm0x02Module
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_RECOVERER_ROLE : []
+
+    csm0x02Verifier:
+      name: Verifier
+      address: *csm0x02Verifier
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        CAPELLA_SLOT: *CAPELLA_SLOT
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FIRST_SUPPORTED_SLOT: *ELECTRA_SLOT
+        GI_FIRST_BALANCES_NODE_CURR: *GI_FIRST_BALANCES_NODE_ELECTRA
+        GI_FIRST_BALANCES_NODE_PREV: *GI_FIRST_BALANCES_NODE_ELECTRA
+        GI_FIRST_BLOCK_ROOT_IN_SUMMARY: *GI_FIRST_BLOCK_ROOT_IN_SUMMARY_ELECTRA
+        GI_FIRST_HISTORICAL_SUMMARY_CURR: *GI_FIRST_HISTORICAL_SUMMARY_ELECTRA
+        GI_FIRST_HISTORICAL_SUMMARY_PREV: *GI_FIRST_HISTORICAL_SUMMARY_ELECTRA
+        GI_FIRST_VALIDATOR_CURR: *GI_FIRST_VALIDATOR_ELECTRA
+        GI_FIRST_VALIDATOR_PREV: *GI_FIRST_VALIDATOR_ELECTRA
+        GI_FIRST_WITHDRAWAL_CURR: *GI_FIRST_WITHDRAWAL_ELECTRA
+        GI_FIRST_WITHDRAWAL_PREV: *GI_FIRST_WITHDRAWAL_ELECTRA
+        MIN_WITHDRAWAL_RATIO: *CSM_MIN_WITHDRAWAL_RATIO
+        MODULE: *csm0x02Module
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        PIVOT_SLOT: *ELECTRA_SLOT
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        SLOTS_PER_HISTORICAL_ROOT: *SLOTS_PER_HISTORICAL_ROOT
+        WITHDRAWAL_ADDRESS: *withdrawalVault
+        getResumeSinceTimestamp: null
+        isPaused: false
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RESUME_ROLE : [*resealManager]
+
+    csm0x02Ejector:
+      name: Ejector
+      address: *csm0x02Ejector
+      checks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        MODULE: *csm0x02Module
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RECOVERER_ROLE: *SM_RECOVERER_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        STRIKES: *csm0x02Strikes
+        STRIKES_EXIT_TYPE_ID: 1
+        VOLUNTARY_EXIT_TYPE_ID: 0
+        stakingModuleId: 0
+        triggerableWithdrawalsGateway: *triggerableWithdrawalsGateway
+        getResumeSinceTimestamp: null
+        isPaused: false
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RECOVERER_ROLE : []
+        *SM_RESUME_ROLE : [*resealManager]
+
+    csm0x02HashConsensus:
+      name: HashConsensus
+      address: *csm0x02HashConsensus
+      checks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        DISABLE_CONSENSUS_ROLE: *DISABLE_CONSENSUS_ROLE
+        MANAGE_FAST_LANE_CONFIG_ROLE: *MANAGE_FAST_LANE_CONFIG_ROLE
+        MANAGE_FRAME_CONFIG_ROLE: *MANAGE_FRAME_CONFIG_ROLE
+        MANAGE_MEMBERS_AND_QUORUM_ROLE: *MANAGE_MEMBERS_AND_QUORUM_ROLE
+        MANAGE_REPORT_PROCESSOR_ROLE: *MANAGE_REPORT_PROCESSOR_ROLE
+        getChainConfig: [*SLOTS_PER_EPOCH, *SECONDS_PER_SLOT, *GENESIS_TIME]
+        getFrameConfig: [494340, *HC_CSM_FRAME_EPOCHS, *HC_CSM_FAST_LANE]
+        getMembers: [*HASH_CONSENSUS_MEMBERS, null]
+        getQuorum: *HASH_CONSENSUS_QUORUM
+        getReportProcessor: *csm0x02FeeOracle
+        getConsensusState: null
+        getConsensusStateForMember: null
+        getCurrentFrame: null
+        getFastLaneMembers: null
+        getInitialRefSlot: null
+        getIsFastLaneMember: null
+        getIsMember: null
+        getReportVariants: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *DISABLE_CONSENSUS_ROLE : []
+        *MANAGE_FAST_LANE_CONFIG_ROLE : []
+        *MANAGE_FRAME_CONFIG_ROLE : []
+        *MANAGE_MEMBERS_AND_QUORUM_ROLE : [*aragonAgent]
+        *MANAGE_REPORT_PROCESSOR_ROLE : []
+
     # --- CMv2 ---
 
     CuratedModule:
@@ -2560,6 +3109,7 @@ l1:
         ACCOUNTING: *curatedAccounting
         CREATE_NODE_OPERATOR_ROLE: *SM_CREATE_NODE_OPERATOR_ROLE
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        ENABLE_TOP_UP_ALLOCATION_ROLE: *SM_ENABLE_TOP_UP_ALLOCATION_ROLE
         EXIT_PENALTIES: *curatedExitPenalties
         FEE_DISTRIBUTOR: *curatedFeeDistributor
         LIDO_LOCATOR: *lidoLocator
@@ -2581,7 +3131,7 @@ l1:
         getActiveNodeOperatorsCount: null
         getDepositAllocationTargets: null
         getDepositsAllocation: null
-        getInitializedVersion: 1
+        getInitializedVersion: 2
         getKeyAllocatedBalances: null
         getKeyConfirmedBalances: null
         getNodeOperator: null
@@ -2623,6 +3173,8 @@ l1:
             args: [*STAKING_ROUTER_ROLE]
           - result: *DEFAULT_ADMIN_ROLE
             args: [*SM_VERIFIER_ROLE]
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*SM_ENABLE_TOP_UP_ALLOCATION_ROLE]
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -2634,6 +3186,7 @@ l1:
         getType: *CURATED_TYPE
         hasRole: null
         isPaused: false
+        isTopUpAllocationEnabled: null
         isValidatorExitDelayPenaltyApplicable: null
         isValidatorSlashed: null
         isValidatorWithdrawn: null
@@ -2662,10 +3215,12 @@ l1:
         *SM_SETTLE_GENERAL_DELAYED_PENALTY_ROLE : [*evmScriptExecutor]
         *SM_VERIFIER_ROLE : [*curatedVerifier]
         *SM_OPERATOR_ADDRESSES_ADMIN_ROLE : []
+        *SM_ENABLE_TOP_UP_ALLOCATION_ROLE : [*curatedModuleCommittee]
       implementationChecks:
         ACCOUNTING: *curatedAccounting
         CREATE_NODE_OPERATOR_ROLE: *SM_CREATE_NODE_OPERATOR_ROLE
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        ENABLE_TOP_UP_ALLOCATION_ROLE: *SM_ENABLE_TOP_UP_ALLOCATION_ROLE
         EXIT_PENALTIES: *curatedExitPenalties
         FEE_DISTRIBUTOR: *curatedFeeDistributor
         LIDO_LOCATOR: *lidoLocator
@@ -2716,6 +3271,7 @@ l1:
         getType: *CURATED_TYPE
         hasRole: null
         isPaused: null
+        isTopUpAllocationEnabled: null
         isValidatorExitDelayPenaltyApplicable: null
         isValidatorSlashed: null
         isValidatorWithdrawn: null
@@ -3600,7 +4156,7 @@ l1:
         verifyProof: null
 
     CuratedVerifier:
-      name: Verifier
+      name: CuratedVerifier
       address: *curatedVerifier
       checks:
         BEACON_ROOTS: *eip4788BeaconRootsContract
@@ -3614,9 +4170,6 @@ l1:
         GI_FIRST_HISTORICAL_SUMMARY_PREV: *GI_FIRST_HISTORICAL_SUMMARY_ELECTRA
         GI_FIRST_VALIDATOR_CURR: *GI_FIRST_VALIDATOR_ELECTRA
         GI_FIRST_VALIDATOR_PREV: *GI_FIRST_VALIDATOR_ELECTRA
-        GI_FIRST_WITHDRAWAL_CURR: *GI_FIRST_WITHDRAWAL_ELECTRA
-        GI_FIRST_WITHDRAWAL_PREV: *GI_FIRST_WITHDRAWAL_ELECTRA
-        MIN_WITHDRAWAL_RATIO: *CURATED_MIN_WITHDRAWAL_RATIO
         MODULE: *curatedModule
         PAUSE_INFINITELY: *MAX_UINT256
         PAUSE_ROLE: *SM_PAUSE_ROLE
@@ -4241,8 +4794,7 @@ l1:
         supportsInterface: null
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
-        # VEBO (pre-existing) + New CSM Ejector + Curated Ejector, granted in the SRv3 upgrade vote
-        *ADD_FULL_WITHDRAWAL_REQUEST_ROLE : [*csEjector, *curatedEjector, *validatorsExitBusOracle]
+        *ADD_FULL_WITHDRAWAL_REQUEST_ROLE : [*csEjector, *curatedEjector, *csm0x02Ejector, *validatorsExitBusOracle]
         *TWG_PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *TWG_RESUME_ROLE : [*resealManager]
         # "Grant TWG TW_EXIT_LIMIT_MANAGER_ROLE to AGENT" vote item
@@ -5601,7 +6153,7 @@ l1:
         *lido :
           "0x33969636f1fbf3d7d062d4de4a08e7bd3c46606ec28b3a4398d2665be559b921": # BUFFER_RESERVE_MANAGER_ROLE
             manager: *aragonAgent
-            granted: [*aragonAgent]
+            granted: [*aragonAgent, *evmScriptExecutor]
           "0xe97b137254058bd94f28d2f3eb79e2d34074ffb488d042e3bc958e0a57d2fa22": # BURN_ROLE
             manager: *aragonVoting
           "0x2561bf26f818282a3be40719542054d2173eb0d38539e8a8d3cff22f29fd2384": # DEPOSIT_ROLE
@@ -5779,8 +6331,13 @@ l1:
           - *curatedModule
           - *curatedAccounting
           - *curatedFeeOracle
-          - *curatedVerifier
+          - *csm0x02Ejector
           - *curatedEjector
+          - *csm0x02Module
+          - *csm0x02Accounting
+          - *csm0x02FeeOracle
+          - *csm0x02Verifier
+          - *curatedVerifier
         getPauser:
           - args: [*withdrawalQueueERC721]
             result: *circuitBreakerCommittee
@@ -5820,11 +6377,21 @@ l1:
             result: *curatedModuleCommittee
           - args: [*curatedVerifier]
             result: *curatedModuleCommittee
+          - args: [*csm0x02Module]
+            result: *csmCommittee
+          - args: [*csm0x02Accounting]
+            result: *csmCommittee
+          - args: [*csm0x02FeeOracle]
+            result: *csmCommittee
+          - args: [*csm0x02Verifier]
+            result: *csmCommittee
+          - args: [*csm0x02Ejector]
+            result: *csmCommittee
         getPausableCount:
           - args: [*circuitBreakerCommittee]
             result: 7
           - args: [*csmCommittee]
-            result: 7
+            result: 12
           - args: [*curatedModuleCommittee]
             result: 5
         isPauserLive:
@@ -6111,14 +6678,7 @@ l1:
         PAUSE_ROLE: *PAUSE_ROLE
         PIVOT_SLOT: 0
         RESUME_ROLE: *RESUME_ROLE
-        getConsolidationRequestLimitFullInfo:
-          [
-            *MAX_CONSOLIDATION_REQUESTS_LIMIT,
-            *CONSOLIDATIONS_PER_FRAME,
-            *FRAME_DURATION_IN_SEC,
-            *MAX_CONSOLIDATION_REQUESTS_LIMIT,
-            *MAX_CONSOLIDATION_REQUESTS_LIMIT,
-          ]
+        getConsolidationRequestLimitFullInfo: null # Operational limits change as requests are processed.
         getResumeSinceTimestamp: 0
         getRoleAdmin:
           - args: [*DEFAULT_ADMIN_ROLE]
@@ -6173,7 +6733,7 @@ l1:
         RESUME_ROLE: *RESUME_ROLE
         SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
         TOP_UP_ROLE: *TOP_UP_ROLE
-        getLastTopUpTimestamp: 0
+        getLastTopUpTimestamp: null
         getMaxRootAge: 600
         getMaxValidatorsPerTopUp: 32
         getMinBlockDistance: 75
@@ -6194,8 +6754,11 @@ l1:
         getRoleMemberCount:
         getRoleMembers:
         getTargetBalanceGwei: 2046750000000
-        hasRole: null
-        isBlockDistancePassed: true
+        hasRole:
+          - args: [*TOP_UP_ROLE, *depositorBot]
+            result: false
+        # Readiness resets after each top-up; getMinBlockDistance pins the configured limit.
+        isBlockDistancePassed: null
         isPaused: false
         supportsInterface:
       ozAcl:
@@ -6203,7 +6766,7 @@ l1:
         *MANAGE_LIMITS_ROLE : []
         *PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *RESUME_ROLE : [*resealManager]
-        *TOP_UP_ROLE : [*depositorBot]
+        *TOP_UP_ROLE : [*depositorDelegation]
       implementationChecks:
         BEACON_ROOTS: *eip4788BeaconRootsContract
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
@@ -6285,7 +6848,7 @@ l1:
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
         *MANAGE_ROLE : []
-        *PUBLISH_ROLE : [*consolidationMigrator]
+        *PUBLISH_ROLE : [*consolidationMigrator, *consolidationMigratorCMv2]
         *REMOVE_ROLE : [*curatedModuleCommittee]
       implementationChecks:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
@@ -6395,6 +6958,84 @@ l1:
           - args: [*DEFAULT_ADMIN_ROLE, *aragonAgent]
             result: false
 
+    # CMv2 -> CMv2 migrator: Curated Module v2 operators consolidate inside the module.
+    # The Curated Module Committee allows (N, N) pairs directly, without Easy Track.
+    consolidationMigratorCMv2:
+      name: ConsolidationMigrator
+      address: *consolidationMigratorCMv2
+      proxyName: OssifiableProxy
+      implementation: *consolidationMigratorCMv2ImplAddress
+      proxyChecks:
+        proxy__getAdmin: *aragonAgent
+        proxy__getImplementation: *consolidationMigratorCMv2ImplAddress
+        proxy__getIsOssified: false
+      storage:
+        - slot: *EIP1967_ADMIN_SLOT
+          expected: *aragonAgent
+          label: admin
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *consolidationMigratorCMv2ImplAddress
+          label: implementation
+      checks:
+        ALLOW_PAIR_ROLE: *ALLOW_PAIR_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        DISALLOW_PAIR_ROLE: *DISALLOW_PAIR_ROLE
+        PUBKEY_LENGTH: 48
+        getAllowedTargets: null # pairs change as the Curated Module Committee allows them
+        getConsolidationBus: *consolidationBus
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ALLOW_PAIR_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*DISALLOW_PAIR_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember:
+        getRoleMemberCount:
+        getRoleMembers:
+        getStakingRouter: *stakingRouter
+        getSubmitter: null
+        hasRole: null
+        isPairAllowed: null
+        sourceModuleId: 4 # CMv2 Mainnet StakingRouter
+        supportsInterface:
+        targetModuleId: 4 # CMv2 Mainnet StakingRouter
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *ALLOW_PAIR_ROLE : [*curatedModuleCommittee]
+        *DISALLOW_PAIR_ROLE : [*curatedModuleCommittee]
+      implementationChecks:
+        getAllowedTargets:
+          - args: [1]
+            result: []
+        getSubmitter:
+          - args: [1, 1]
+            result: *ZERO_ADDRESS
+        isPairAllowed:
+          - args: [1, 1]
+            result: false
+        ALLOW_PAIR_ROLE: *ALLOW_PAIR_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        DISALLOW_PAIR_ROLE: *DISALLOW_PAIR_ROLE
+        PUBKEY_LENGTH: 48
+        getConsolidationBus: *consolidationBus # immutable
+        getStakingRouter: *stakingRouter # immutable
+        sourceModuleId: 4 # immutable, CMv2
+        targetModuleId: 4 # immutable, CMv2
+        getRoleMemberCount:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: 0
+          - args: [*ALLOW_PAIR_ROLE]
+            result: 0
+          - args: [*DISALLOW_PAIR_ROLE]
+            result: 0
+        getRoleMembers:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: []
+        hasRole:
+          - args: [*DEFAULT_ADMIN_ROLE, *aragonAgent]
+            result: false
+
     # --- Libraries / stateless helpers ---
 
     beaconChainDepositor:
@@ -6436,7 +7077,7 @@ l1:
             "0xC80C089d5151A7456aaeb116174CB5A8EcC94fF9", # @Gusakov_dv
             "0x59F8D74Fe49d5ebEAc069E3baf07eB4b614BD5A7", # @thedzhon
             "0x912e21CdA3D7012146da4Df33309d860a9eb0bEb", # @George
-            "0xA4cddAB88F16eA33dA1b0851ee2Beb6d2f5C91e4", # @drdr_zz
+            "0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3", # @drdr_zz
           ]
         approvedHashes:
         checkNSignatures:
@@ -6518,7 +7159,7 @@ l1:
         getThreshold: 4
         getOwners: [
             "0x1555f8A94fC27A06C6610D00157216fa8783EA91", # @AlexDry
-            "0x4D55af0756B43Ee0C1052e585a185A47771b022e", # @snk999
+            "0x2d55aD2742d98961D0c6E68C6372a19614357708", # @snk999
             "0xDbB7D7941d1340CB3ba862dF3A0f18084b5a69Ad", # @KimonSh
             "0x28939ef21690Fe8358E93d661d1ce6d7fA9154F3", # @Willem
             "0x21b82AA7149c8Fd0562E78b740937442FfD43094", # @Mol_Eliza

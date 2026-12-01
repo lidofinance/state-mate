@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/main-schema.json
-# Earn core deployment on MegaETH, chain 4326. Observed at block 27002227.
-# State baseline only: see docs/reviews/earn-megaeth-2026-09-19.md for launch blockers.
+# Earn core deployment on MegaETH, chain 4326. Observed at block 33344292.
+# State baseline only: the factory admin Safe and CoW contracts have no deployed code.
 # No component instances exist in the supplied factories. Shared implementations are checked once.
 
 deployed:

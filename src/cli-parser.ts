@@ -1,10 +1,24 @@
-import { CommanderError, program } from "commander";
+import { CommanderError, InvalidArgumentError, program } from "commander";
 
 import { EntryField, printError } from "./common";
 import { type CheckOnly, context } from "./context";
 import { FatalError, logErrorAndExit } from "./logger";
+import { parseBlockOption } from "./pinned-block";
 
 type CheckOnlyOptionType = null | CheckOnly;
+
+// Commander keeps only the last value of a repeated option, which would silently drop the anchors
+// of every earlier file. Each sibling kind takes one file, so a repeat is a usage error.
+function oneSiblingFile(optionName: string) {
+  return (value: string, previous: string | undefined): string => {
+    if (previous !== undefined) {
+      throw new InvalidArgumentError(
+        `${optionName} takes one file and already has '${previous}'; put all anchors of one kind in one file.`,
+      );
+    }
+    return value;
+  };
+}
 
 export function parseCommandLineArguments() {
   program
@@ -14,11 +28,33 @@ export function parseCommandLineArguments() {
       "-o, --only <check-path>",
       `only checks to do, e.g. 'l2/proxyAdmin/${EntryField.checks}/owner', 'l1', 'l1/controller'`,
     )
+    .option(
+      "--deployed <path>",
+      "path to a '.deployed' YAML file that provides the address anchors for a wiring-only main config " +
+        "(single-file runs only)",
+      oneSiblingFile("--deployed"),
+    )
+    .option(
+      "--inputs <path>",
+      "path to a '.inputs' YAML file that provides the config/externals anchors for a wiring-only main " +
+        "config (single-file runs only)",
+      oneSiblingFile("--inputs"),
+    )
+    .option(
+      "--auto-load-deployed-and-inputs",
+      "for directory runs, load matching .deployed and .inputs YAML files beside each config",
+    )
     .option("--update-abi", "re-download every ABI; missing ones are downloaded without the flag too")
     .option("--skip-implementation-check", "do not verify implementation addresses against the chain")
     .option("--allow-unverified-explorer", "download ABIs even when the explorer does not confirm the config's chainId")
     .option("-q, --quiet", "print only contract headers, per-contract totals and errors")
-    .option("-J, --json", "one JSON report on stdout: verdict, counters, failed checks; see docs/json-output.md");
+    .option("-J, --json", "one JSON report on stdout: verdict, counters, failed checks; see docs/json-output.md")
+    .option("--block <number|hash|latest>", "read every value at this block; 'latest' is resolved once per section")
+    .option("--observed <file>", "write the values the chain answered, with their block, to this YAML file")
+    .option(
+      "--expand-enumerations",
+      "read every element behind a declared <name>Length or <name>Count and report the unpinned ones",
+    );
 
   // A usage error under --json must reach the caller as a report, so commander may neither
   // print nor exit on its own; the flag is read off argv because parsing is what failed
@@ -62,14 +98,27 @@ export function parseCommandLineArguments() {
     };
   }
 
+  const block = options.block === undefined ? undefined : parseBlockOption(String(options.block));
+  if (block === null) {
+    logErrorAndExit(
+      `Invalid --block value "${String(options.block)}": expected a block number, a block hash or "latest"`,
+    );
+  }
+
   return {
     configPath,
+    autoLoadDeployedAndInputs: Boolean(options.autoLoadDeployedAndInputs),
     checkOnly,
     checkOnlyCmdArg: options.only,
+    deployed: options.deployed as string | undefined,
+    inputs: options.inputs as string | undefined,
     updateAbi: options.updateAbi,
     skipImplementationCheck: Boolean(options.skipImplementationCheck),
     allowUnverifiedExplorer: Boolean(options.allowUnverifiedExplorer),
     quiet: Boolean(options.quiet),
     json: Boolean(options.json),
+    block,
+    observedPath: options.observed === undefined ? undefined : String(options.observed),
+    expandEnumerations: Boolean(options.expandEnumerations),
   };
 }

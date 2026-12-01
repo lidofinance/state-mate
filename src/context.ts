@@ -19,6 +19,9 @@ export interface ErrorDetail {
 
 export const context = {
   configPath: "",
+  autoLoadDeployedAndInputs: false,
+  deployed: undefined as string | undefined,
+  inputs: undefined as string | undefined,
   checkOnly: null as CheckOnly | null,
   checkOnlyCmdArg: undefined as string | undefined,
   // --update-abi: rebuild the store from scratch instead of only downloading what is missing
@@ -28,6 +31,12 @@ export const context = {
   quiet: false,
   // --json: one report on stdout instead of the log; see docs/json-output.md
   json: false,
+  // --block: every read comes from this block, "latest" resolved once per section; see docs/cli.md
+  block: undefined as string | undefined,
+  // --observed: the file that receives every value the chain answered; see docs/observed.md
+  observedPath: undefined as string | undefined,
+  // --expand-enumerations: read every element behind a declared <name>Length and report the unpinned ones
+  expandEnumerations: false,
 };
 
 // Values read from the environment that no report may echo back: RPC URLs carry keys, and

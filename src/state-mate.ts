@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import "dotenv/config";
+import "./load-environment";
 
 import type { Static, TSchema } from "@sinclair/typebox";
 import Ajv, { type ValidateFunction } from "ajv";
@@ -18,9 +18,17 @@ import {
   resetAbiCache,
   wasFetchedThisRun,
 } from "./abi-provider";
+import { setExplorerTokenEnv } from "./acl/log-source";
 import { parseCommandLineArguments } from "./cli-parser";
-import { normalizeChainId, printError, readUrlOrFromEnvironment } from "./common";
+import {
+  normalizeChainId,
+  printError,
+  readUrlOrFromEnvironment,
+  YAML_PARSE_OPTIONS,
+  YAML_TO_JS_OPTIONS,
+} from "./common";
 import { context, registerSecret, resetStats, stats } from "./context";
+import { DEPLOYED_SPEC } from "./deployed-addresses";
 import {
   assertProviderChain,
   createProvider,
@@ -28,6 +36,7 @@ import {
   loadContractInfo,
   verifyChainIdWithExplorer,
 } from "./explorer";
+import { INPUTS_SPEC } from "./inputs";
 import {
   FAILURE_MARK,
   FatalError,
@@ -38,8 +47,17 @@ import {
   SUCCESS_MARK,
   WARNING_MARK,
 } from "./logger";
-import { beginConfig, emitReport, endConfig } from "./report";
+import { beginObservedSection, writeObservedFile } from "./observed";
+import { assertBlockOnOneChain, assertPinnedHashCanonical, pinSectionBlock } from "./pinned-block";
+import { beginConfig, emitReport, endConfig, recordPinnedBlock } from "./report";
 import { ContractSectionValidator } from "./section-validators/contract";
+import {
+  discoverSiblingPaths,
+  getMissingConfigAliases,
+  loadStateWithSiblings,
+  resolveSiblingFilePath,
+  type SiblingSpec,
+} from "./sibling-delegation";
 import {
   type EntireDocument,
   EntireDocumentTB,
@@ -80,19 +98,73 @@ function formatAjvErrors(errors: ValidateFunction["errors"]) {
 }
 
 function loadStateFromYaml(configPath: string): unknown {
-  const reviver = (_: unknown, v: unknown) => {
-    return typeof v === "bigint" ? String(v) : v;
-  };
   const file = path.resolve(configPath);
   try {
     const configContent = fs.readFileSync(file, "utf8");
 
-    // maxAliasCount guards against alias-based resource exhaustion in untrusted input;
-    // our configs are first-party and the large ones legitimately exceed the default budget
-    return YAML.parse(configContent, reviver, { schema: "core", intAsBigInt: true, maxAliasCount: -1 });
+    return YAML.parse(configContent, { ...YAML_PARSE_OPTIONS, ...YAML_TO_JS_OPTIONS });
   } catch (error) {
     logErrorAndExit(`Failed to convert the YAML file ${chalk.magenta(configPath)} to JSON:\n${printError(error)}`);
   }
+}
+
+type SelectedSibling = { path: string; spec: SiblingSpec; noun: string };
+
+// Inline `config:`/`externals:` sections would bypass every `.inputs` invariant (`&label` anchors,
+// the address check on externals). The schema must list those keys for composed documents, so the
+// rejection lives here: they are legal only when delegated from a `.inputs` file.
+function rejectInlineInputsSections(document: unknown): unknown {
+  if (typeof document === "object" && document !== null) {
+    const inline = INPUTS_SPEC.ownedSectionKeys.filter((key) => Object.hasOwn(document, key));
+    if (inline.length > 0) {
+      logErrorAndExit(
+        `${chalk.magenta(context.configPath)} holds top-level ${inline.map((key) => `\`${key}:\``).join(" / ")} ` +
+          `section(s) inline; they are only allowed in ${INPUTS_SPEC.fileLabel}, ` +
+          `selected with \`${INPUTS_SPEC.optionName} <path>\``,
+      );
+    }
+  }
+  return document;
+}
+
+function loadStateWithOptionalSiblings(): unknown {
+  const siblings: SelectedSibling[] = [];
+  const siblingKinds: { spec: SiblingSpec; argument: string | undefined; noun: string }[] = [
+    { spec: DEPLOYED_SPEC, argument: context.deployed, noun: "deployed address(es)" },
+    { spec: INPUTS_SPEC, argument: context.inputs, noun: "input anchor(s)" },
+  ];
+  try {
+    for (const { spec, argument, noun } of siblingKinds) {
+      const siblingPath = resolveSiblingFilePath(spec, argument);
+      if (siblingPath) {
+        siblings.push({ path: siblingPath, spec, noun });
+      }
+    }
+  } catch (error) {
+    logErrorAndExit(printError(error));
+  }
+
+  if (siblings.length === 0) {
+    const missingAliases = getMissingConfigAliases(context.configPath);
+    if (missingAliases.length > 0) {
+      logErrorAndExit(
+        `Unresolved aliases in ${chalk.magenta(context.configPath)}: ${missingAliases.map((alias) => `*${alias}`).join(", ")}.\n` +
+          `Define their anchors before use. If they belong to separate files, supply ` +
+          `${DEPLOYED_SPEC.optionName} / ${INPUTS_SPEC.optionName} for a single-file run, ` +
+          `or --auto-load-deployed-and-inputs for a directory run; sibling files are never loaded automatically by default.`,
+      );
+    }
+    return rejectInlineInputsSections(loadStateFromYaml(context.configPath));
+  }
+
+  const { document, labels } = loadStateWithSiblings(
+    context.configPath,
+    siblings.map(({ path: siblingPath, spec }) => ({ path: siblingPath, spec })),
+  );
+  for (const [index, { path: siblingPath, noun }] of siblings.entries()) {
+    log(`Loaded ${labels[index].length} ${noun} from ${chalk.yellow(path.relative(process.cwd(), siblingPath))}`);
+  }
+  return siblings.some(({ spec }) => spec === INPUTS_SPEC) ? document : rejectInlineInputsSections(document);
 }
 
 function validateJsonWithSchema<T extends TSchema>(
@@ -283,15 +355,24 @@ async function checkNetworkSection(sectionTitle: string, section: NetworkSection
   const rpcUrl = readUrlOrFromEnvironment(section.rpcUrl);
   const provider = createProvider(rpcUrl);
   const chainId = normalizeChainId(section.chainId);
+  setExplorerTokenEnv(section.explorerTokenEnv, section.explorerHostname);
   // assertProviderChain vouches for the RPC; the explorer is probed by the ABI pass, and only
   // when it has something to download
   await assertProviderChain(provider, chainId);
+  await pinSectionBlock(provider);
+  if (provider.pinned) recordPinnedBlock(sectionTitle, provider.pinned.number);
+  if (context.observedPath) {
+    const pinned = provider.pinned;
+    const hash = typeof pinned?.tag === "object" ? pinned.tag.blockHash : undefined;
+    beginObservedSection(sectionTitle, chainId, pinned?.number ?? (await provider.getBlockNumber()), !!pinned, hash);
+  }
   const contractSectionChecker = new ContractSectionValidator(provider, chainId);
 
   for (const contractAlias in section.contracts) {
     const contractEntry = section.contracts[contractAlias];
     await contractSectionChecker.see(contractEntry, sectionTitle, contractAlias);
   }
+  await assertPinnedHashCanonical(provider);
 }
 
 export function collectYamlConfigs(directory: string): string[] {
@@ -301,8 +382,12 @@ export function collectYamlConfigs(directory: string): string[] {
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       files.push(...collectYamlConfigs(fullPath));
-    } else if (/\.ya?ml$/.test(entry.name) && !entry.name.includes(".seed.")) {
-      // seed files and their generated siblings are leftovers of the removed --generate flow
+    } else if (
+      /\.ya?ml$/.test(entry.name) &&
+      !entry.name.includes(".seed.") &&
+      !/\.(deployed|inputs)\.ya?ml$/.test(entry.name)
+    ) {
+      // Skip old seed files and anchor-only siblings, which are not standalone configs.
       files.push(fullPath);
     }
   }
@@ -313,16 +398,36 @@ async function main() {
   Object.assign(context, parseCommandLineArguments());
   if (context.json) {
     // Ctrl+C must still leave one parseable report, carrying whatever ran before it
-    process.once("SIGINT", () => emitReport(130, "interrupted by SIGINT", () => process.exit(130)));
+    process.once("SIGINT", () => {
+      const failure = flushObserved();
+      emitReport(130, failure ? `interrupted by SIGINT; ${failure}` : "interrupted by SIGINT", () => process.exit(130));
+    });
   }
-
   if (!fs.existsSync(context.configPath)) {
     logErrorAndExit(`No such file or directory: ${chalk.magenta(context.configPath)}`);
   }
 
+  if (context.autoLoadDeployedAndInputs && (context.deployed !== undefined || context.inputs !== undefined)) {
+    logErrorAndExit("The --auto-load-deployed-and-inputs option cannot be combined with --deployed or --inputs");
+  }
+  if (context.autoLoadDeployedAndInputs && !fs.statSync(context.configPath).isDirectory()) {
+    logErrorAndExit("The --auto-load-deployed-and-inputs option requires a directory");
+  }
+
   if (fs.statSync(context.configPath).isDirectory()) {
+    if (context.deployed || context.inputs) {
+      logErrorAndExit("The --deployed and --inputs options require a single config file, not a directory");
+    }
     if (context.checkOnly) {
       logErrorAndExit(`The ${chalk.yellow("-o")} option requires a single config file, not a directory`);
+    }
+    if (context.observedPath) {
+      logErrorAndExit(`The ${chalk.yellow("--observed")} option requires a single config file, not a directory`);
+    }
+    if (context.block !== undefined && context.block !== "latest") {
+      logErrorAndExit(
+        `A ${chalk.yellow("--block")} number or hash requires a single config file; a directory takes --block latest`,
+      );
     }
     const configs = collectYamlConfigs(context.configPath);
     if (configs.length === 0) {
@@ -334,6 +439,19 @@ async function main() {
       resetAbiCache();
       resetStats();
       logHeader1(configPath);
+      if (context.autoLoadDeployedAndInputs) {
+        context.deployed = undefined;
+        context.inputs = undefined;
+        try {
+          const siblings = discoverSiblingPaths(configPath);
+          context.deployed = siblings.deployed;
+          context.inputs = siblings.inputs;
+        } catch (error) {
+          // Discovery is part of this config's run, even when no selection can be made.
+          beginConfig(configPath);
+          logErrorAndExit(printError(error));
+        }
+      }
       beginConfig(configPath);
       await runConfig();
       endConfig();
@@ -353,6 +471,14 @@ async function main() {
     return;
   }
 
+  if (context.observedPath) {
+    // After the usage checks: a refused run writes nothing, an aborted one writes what it read
+    process.once("exit", flushObserved);
+    // a signal's default action skips the exit event
+    if (!context.json) process.once("SIGINT", () => process.exit(130));
+    process.once("SIGTERM", () => process.exit(143));
+  }
+
   // No prune here: a single-file run has walked only its own addresses, and sweeping the shared
   // store now would drop the sibling configs' ABIs
   beginConfig(context.configPath);
@@ -361,19 +487,47 @@ async function main() {
   exit(stats.errors);
 }
 
+let observedFlushed = false;
+
+/**
+ * Writes the observed file once, whichever way the run ends; a failed write is not retried.
+ * Returns why the write failed, for the report.
+ */
+function flushObserved(): string | undefined {
+  if (!context.observedPath || observedFlushed) return undefined;
+  observedFlushed = true;
+  try {
+    writeObservedFile(context.observedPath, context.configPath);
+    return undefined;
+  } catch (error) {
+    const failure = `Could not write the observed file ${context.observedPath}: ${printError(error)}`;
+    process.stderr.write(`${failure}\n`);
+    process.exitCode ||= 1;
+    return failure;
+  }
+}
+
 // Under --json the report owns the exit code; the log mode keeps exiting on the spot
 function exit(code: number): void {
+  // the observed file first, so that the report carries a write that failed
+  const failure = flushObserved();
+  if (failure) code ||= 1;
   if (context.json) {
-    emitReport(code);
+    emitReport(code, failure);
   } else if (code) {
     process.exit(code);
   }
 }
 
 async function runConfig() {
-  const jsonDocument = loadStateFromYaml(context.configPath);
+  const jsonDocument = loadStateWithOptionalSiblings();
 
   if (validateJsonWithSchema(jsonDocument, EntireDocumentTB)) {
+    assertBlockOnOneChain(
+      Object.values(jsonDocument).flatMap((section) =>
+        isTypeOfTB(section, NetworkSectionTB) ? [normalizeChainId(section.chainId)] : [],
+      ),
+    );
     await downloadAndCheckAllAbi(jsonDocument);
     await doChecks(jsonDocument);
   }
@@ -383,7 +537,8 @@ async function runConfig() {
 if (require.main === module) {
   main().catch((error) => {
     if (context.json) {
-      emitReport(1, printError(error));
+      const failure = flushObserved();
+      emitReport(1, failure ? `${printError(error)}; ${failure}` : printError(error));
       // A FatalError is fully told by the report; anything else is a bug worth its stack
       if (!(error instanceof FatalError)) console.error(error);
     } else {

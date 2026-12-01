@@ -59,21 +59,29 @@ chain offers no log source for. `warnings` counts the `warnings` entries below.
 | Key                           | Present when                          | Meaning                                                                     |
 | ----------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
 | `config`                      | always                                | Path of the config file, as resolved from the command line.                 |
+| `deployed`                    | a deployed sibling was selected       | Absolute path of the selected deployed-address file.                        |
+| `inputs`                      | an inputs sibling was selected        | Absolute path of the selected inputs file.                                  |
 | `status`                      | always                                | `passed`, `failed`, or `error` when the run aborted inside this config.     |
 | `checks`, `errors`, `skipped` | always                                | The counters of this config; see `summary`.                                 |
+| `blocks`                      | `--block` was given                   | `{ "<section>": <number> }`: the block each network section was read at.    |
 | `error`                       | `status` is `error`                   | The abort message. The contracts checked before the abort are still listed. |
 | `warnings`                    | a warning fell outside every contract | Same shape as a contract's `warnings`.                                      |
 | `contracts`                   | a contract has something to report    | One entry per contract with a failure or a warning, in config order.        |
 
+Sibling paths are resolved relative to the working directory, without resolving symlinks.
+They record the files selected for the run, including when reading or validating those files fails;
+their presence does not mean loading succeeded. Selection can be explicit or through `--auto-load-deployed-and-inputs`. Unselected siblings produce no corresponding fields.
+Paths identify the selected files, not their contents or versions.
+
 ## `contracts[]`
 
-| Key        | Present when          | Meaning                                                                                |
-| ---------- | --------------------- | -------------------------------------------------------------------------------------- |
-| `path`     | always                | `<section>/<alias>`, the same path `--only` accepts.                                   |
-| `name`     | always                | `name:` from the config.                                                               |
-| `address`  | always                | `address:` from the config.                                                            |
-| `failures` | a check failed        | `{ type, check, message }` per failed check.                                           |
-| `warnings` | a check could not run | `{ check, message }` per check, for example an ACL scan on a chain with no log source. |
+| Key        | Present when                                                                      | Meaning                                                                                                                                   |
+| ---------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `path`     | always                                                                            | `<section>/<alias>`, the same path `--only` accepts.                                                                                      |
+| `name`     | always                                                                            | `name:` from the config.                                                                                                                  |
+| `address`  | always                                                                            | `address:` from the config.                                                                                                               |
+| `failures` | a check failed                                                                    | `{ type, check, message }` per failed check.                                                                                              |
+| `warnings` | a check could not run, or `--expand-enumerations` found an entry the config omits | `{ check, message }` per check, for example an ACL scan on a chain with no log source, or `.marketIds(4)` with the value the chain holds. |
 
 `type` names the check type: `checks`, `storage`, `proxyChecks`, `implementationChecks`,
 `ozAcl`, `ozNonEnumerableAcl`, `aragonAcl`, or one of the automatic checks `implementation`,

@@ -16,6 +16,7 @@ import {
   emitReport,
   endConfig,
   endContract,
+  recordPinnedBlock,
   resetReport,
 } from "../src/report";
 import { incChecks, incErrors, resetContractCounters, setErrorContext } from "../src/section-validators/base";
@@ -31,10 +32,14 @@ describe("--json report", () => {
     resetContractCounters();
     resetReport();
     context.json = true;
+    context.deployed = undefined;
+    context.inputs = undefined;
   });
 
   afterEach(() => {
     context.json = false;
+    context.deployed = undefined;
+    context.inputs = undefined;
   });
 
   it("reduces a clean run to the verdict and the counters, listing no contract", () => {
@@ -51,6 +56,42 @@ describe("--json report", () => {
     assert.deepEqual(report.configs, [{ config: "cfg.yaml", status: "passed", checks: 2, errors: 0, skipped: 0 }]);
     assert.equal("filter" in report, false);
     assert.equal("error" in report, false);
+  });
+
+  for (const selection of ["deployed", "inputs", "both"]) {
+    for (const status of ["passed", "failed", "error"]) {
+      it(`records selected ${selection} paths when the config ${status}`, () => {
+        context.deployed = selection === "inputs" ? undefined : "configs/../selected.deployed.yaml";
+        context.inputs = selection === "deployed" ? undefined : path.resolve("selected.inputs.yaml");
+        beginConfig("cfg.yaml");
+        if (status === "failed") stats.errors = 1;
+        if (status !== "error") endConfig();
+        const report = rendered(status === "passed" ? 0 : 1, status === "error" ? "loading failed" : undefined);
+        const entry = report.configs[0];
+        assert.equal(entry.status, status);
+        if (selection !== "inputs") assert.equal(entry.deployed, path.resolve("selected.deployed.yaml"));
+        else assert.equal("deployed" in entry, false);
+        if (selection !== "deployed") assert.equal(entry.inputs, path.resolve("selected.inputs.yaml"));
+        else assert.equal("inputs" in entry, false);
+      });
+    }
+  }
+
+  it("captures each config's selected files without leaking them into subsequent entries", () => {
+    context.deployed = "first.deployed.yaml";
+    beginConfig("cfg.yaml");
+    endConfig();
+    context.deployed = "second.deployed.yaml";
+    beginConfig("cfg.yaml");
+    endConfig();
+    context.deployed = undefined;
+    beginConfig("standalone.yaml");
+    endConfig();
+    const entries = rendered(0).configs;
+    assert.equal(entries[0].deployed, path.resolve("first.deployed.yaml"));
+    assert.equal(entries[1].deployed, path.resolve("second.deployed.yaml"));
+    assert.equal("deployed" in entries[2], false);
+    assert.equal("inputs" in entries[2], false);
   });
 
   it("lists a failed check under its contract with the section type and a colour-free message", () => {
@@ -76,6 +117,15 @@ describe("--json report", () => {
         failures: [{ check: "owner", message: "Expected 0x1 to equal actual 0x2", type: "checks" }],
       },
     ]);
+  });
+
+  it("names the block each pinned section was read at", () => {
+    beginConfig("cfg.yaml");
+    recordPinnedBlock("l1", 26134363);
+    recordPinnedBlock("l2", 60553774);
+    endConfig();
+
+    assert.deepEqual(rendered(0).configs[0].blocks, { l1: 26134363, l2: 60553774 });
   });
 
   it("keeps a check that could not run visible as a warning on its contract", () => {

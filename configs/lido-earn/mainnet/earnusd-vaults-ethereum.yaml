@@ -70,6 +70,7 @@ deployed:
     - &earnUSDc_vault "0xDF0fb76Df2c21F79798949A4E886cd22D1C085d7"
     - &earnUSDc_syncDepositQueueUSDC "0xEdcd9C257719799435B05C28ff9a8a34e6872bE0"
     - &earnUSDc_redeemQueueUSDC "0x59fC26AFFF725eBb77Db8E1de14572e5eA9e87EB"
+    - &earnUSDc_redeemQueueUSDT "0xF210B2E34190923afe746b297cD96465D605F33f"
     - &earnUSDc_syncRedeemQueueUSDC "0x395d3230B47c8EAd7b4152c670945f6545efe3c9"
     - &earnUSDc_syncDepositQueueUSDT "0xeC3EE7F7669b7ce0aC91c4638e4b89c9F40E179F"
     - &earnUSDc_syncRedeemQueueUSDT "0xe04A1c2D63e6964f5629B3c08BF08D2472faaB09"
@@ -87,6 +88,7 @@ deployed:
     - &earnUSDe_vault "0x0cC65147BF7F615A8dD9E78e2c53158F8E01754d"
     - &earnUSDe_syncDepositQueueUSDC "0xBb647898e0CF0aE81Ac480d04A8a9973763eBD2D"
     - &earnUSDe_redeemQueueUSDC "0x8B857170F2a6C10Ce64ec8b920428ca977fb7710"
+    - &earnUSDe_redeemQueueUSDT "0xfAc01645CA39EcD6C80bd15C052d448ED5069DF0"
     - &earnUSDe_syncRedeemQueueUSDC "0xaFd38D9a5F48f6953c0d110c4e0ecBA2381f7Fc5"
     - &earnUSDe_syncDepositQueueUSDT "0xa01aEfeC7A3384C8440e99084458030BDbdD7404"
     - &earnUSDe_syncRedeemQueueUSDT "0x978f41aF86E14901C77ebaB799c307886e7C2c54"
@@ -99,7 +101,9 @@ deployed:
     - &earnUSDe_oracleSubmitter "0xDa5508789B5f93fb49b644c87Ef9D8CddB699d59"
     - &earnUSDe_swapModule0 "0xC99DaA2dC366cFd115130a0b7D21Df01CB5FcF7b"
     - &earnUSDe_subvault0 "0x31B7d5A2B1CE1871Dd642F6aeCC0Ef68d126B95A"
+    - &earnUSDe_subvault1 "0x902FbA36Ca71b8FF947CB1A0fAE9b3a4f586Eb38"
     - &earnUSDe_verifier0 "0x87631dbf0224234107B593c874f63f577e1336Da"
+    - &earnUSDe_verifier1 "0x837e702a45c57d6D713466D6C44f5274BDbFC05E"
 
     # --- Lido Actors (multisigs) ---
     - &proxyAdmin "0x81698f87C6482bF1ce9bFcfC0F103C4A0Adf0Af0"
@@ -157,13 +161,14 @@ misc:
   - &mellowSigner2 "0x185111c113d9B19Ea4C424D3cD8628A1ee09Be6A"
   - &mellowSigner3 "0x06C3992a6067bEA8FB3Af7F004EdEbC13656761F"
   - &mellowSigner4 "0x8888843c607F4Bbd6aD72128F478085256Bdd15D"
+  - &mellowSigner4Replacement "0x0C61C2a0DdD48C499e2732fE9D91cE56c195DBC3"
 
   # --- Ext Mellow signers ---
   - &extMellowSigner1 "0x78Eb634731bE1957D370BEcbbD254F427Af5D13b"
-  - &extMellowSigner2 "0xe49384e6Aca6A26c82Eaa161A9211fA60fEee3Ef"
   - &extMellowSigner3 "0x112C1aAB1463A32eD8B1f5F2e8b5244D876Ef740"
   - &extMellowSigner4 "0x1f3E4c3dBF27056CD7881D8eb376B1D7815757a6"
   - &extMellowSigner5 "0x5fa3B054D91aF2e1dC76124D7E774044697b942e"
+  - &extMellowSigner7 "0xD7345bcD09b1B22936C10C2a8dc3D67bbBfc509C"
 
   # --- Tokens ---
   - &usdc "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
@@ -178,6 +183,7 @@ misc:
   - &aura "0xC0c293ce456fF0ED870ADd98a0828Dd4d2903DBF"
   - &bal "0xba100000625a3754423978a60c9317c58a424e3D"
   - &usDe "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3"
+  - &usdg "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
 
   # --- CoW Protocol ---
   - &cowswapSettlement "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
@@ -935,7 +941,7 @@ l1:
             1000000000000000,
             72000,
             3600,
-            172800,
+            43200,
           ]
         supportedAssetAt:
           - args: [0]
@@ -1072,8 +1078,8 @@ l1:
         feeRecipient: *treasury
         minPriceD18:
         owner: *lazyVaultAdmin
-        performanceFeeD6: 0
-        protocolFeeD6: 0
+        performanceFeeD6: 150000
+        protocolFeeD6: 2000
         redeemFeeD6: 0
         timestamps:
       implementationChecks:
@@ -1248,7 +1254,9 @@ l1:
             result: *redirectingDepositHook
           - args: [*earnUSDc_syncRedeemQueueUSDT]
             result: *basicRedeemHook
-        getQueueCount: 5
+          - args: [*earnUSDc_redeemQueueUSDT]
+            result: *basicRedeemHook
+        getQueueCount: 6
         getLiquidAssets:
         getRoleAdmin:
         getRoleMember:
@@ -1271,6 +1279,8 @@ l1:
             result: true
           - args: [*earnUSDc_syncRedeemQueueUSDT]
             result: true
+          - args: [*earnUSDc_redeemQueueUSDT]
+            result: true
         hasRole:
         hasSubvault:
           - args: [*earnUSDc_subvault0]
@@ -1287,6 +1297,8 @@ l1:
             result: true
           - args: [*earnUSDc_syncRedeemQueueUSDT]
             result: false
+          - args: [*earnUSDc_redeemQueueUSDT]
+            result: false
         isPausedQueue:
           - args: [*earnUSDc_syncDepositQueueUSDC]
             result: false
@@ -1298,6 +1310,8 @@ l1:
             result: false
           - args: [*earnUSDc_syncRedeemQueueUSDT]
             result: false
+          - args: [*earnUSDc_redeemQueueUSDT]
+            result: false
         onERC721Received:
         oracle: *earnUSDc_oracle
         queueAt:
@@ -1308,12 +1322,14 @@ l1:
             result: *earnUSDc_redeemQueueUSDC
           - args: [*usdc, 2]
             result: *earnUSDc_syncRedeemQueueUSDC
-          # USDT - syncDepositQueue + syncRedeemQueue
+          # USDT - syncDepositQueue + syncRedeemQueue + redeemQueue
           - args: [*usdt, 0]
             result: *earnUSDc_syncDepositQueueUSDT
           - args: [*usdt, 1]
             result: *earnUSDc_syncRedeemQueueUSDT
-        queueLimit: 5
+          - args: [*usdt, 2]
+            result: *earnUSDc_redeemQueueUSDT
+        queueLimit: 6
         redeemQueueFactory: *redeemQueueFactory
         riskManager: *earnUSDc_riskManager
         shareManager: *earnUSDc_shareManager
@@ -1465,7 +1481,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0x96fa8812de8095a59158650e84eb67ae38e24b366d902ff29530e93b66c65a4d"
+        merkleRoot: "0x5ef4dd455960df7a961ad581850584596592ff651061ca44fe61d1c13055824e"
         vault: *earnUSDc_vault
         verifyCall:
       implementationChecks:
@@ -1527,6 +1543,36 @@ l1:
           label: implementation
       checks:
         asset: *usdc
+        batchAt:
+        canBeRemoved:
+        claimableOf:
+        # getState: [batchIterator, batchCount, totalDemandAssets, totalPendingShares]
+        getState:
+        requestsOf:
+        vault: *earnUSDc_vault
+      implementationChecks:
+        asset: *ZERO_ADDRESS
+        batchAt:
+        canBeRemoved:
+        claimableOf:
+        getState:
+        requestsOf:
+        vault: *ZERO_ADDRESS
+
+    earnUSDc_redeemQueueUSDT:
+      name: RedeemQueue
+      address: *earnUSDc_redeemQueueUSDT
+      proxyName: TransparentUpgradeableProxy
+      implementation: *redeemQueueImplementation
+      proxyAdmin: "0x4e75A5897d821Dba07346735F935D584dF3Fb2bf"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *redeemQueueImplementation
+          label: implementation
+      checks:
+        asset: *usdt
         batchAt:
         canBeRemoved:
         claimableOf:
@@ -2054,7 +2100,9 @@ l1:
             result: *basicRedeemHook
           - args: [*earnUSDe_syncDepositQueueUSDe]
             result: *redirectingDepositHook
-        getQueueCount: 6
+          - args: [*earnUSDe_redeemQueueUSDT]
+            result: *basicRedeemHook
+        getQueueCount: 7
         getLiquidAssets:
         getRoleAdmin:
         getRoleMember:
@@ -2081,9 +2129,13 @@ l1:
             result: true
           - args: [*earnUSDe_syncDepositQueueUSDe]
             result: true
+          - args: [*earnUSDe_redeemQueueUSDT]
+            result: true
         hasRole:
         hasSubvault:
           - args: [*earnUSDe_subvault0]
+            result: true
+          - args: [*earnUSDe_subvault1]
             result: true
         hasSupportedRole:
         isDepositQueue:
@@ -2099,6 +2151,8 @@ l1:
             result: false
           - args: [*earnUSDe_syncDepositQueueUSDe]
             result: true
+          - args: [*earnUSDe_redeemQueueUSDT]
+            result: false
         isPausedQueue:
           - args: [*earnUSDe_syncDepositQueueUSDC]
             result: false
@@ -2112,6 +2166,8 @@ l1:
             result: false
           - args: [*earnUSDe_syncDepositQueueUSDe]
             result: false
+          - args: [*earnUSDe_redeemQueueUSDT]
+            result: false
         onERC721Received:
         oracle: *earnUSDe_oracle
         queueAt:
@@ -2122,21 +2178,27 @@ l1:
             result: *earnUSDe_redeemQueueUSDC
           - args: [*usdc, 2]
             result: *earnUSDe_syncRedeemQueueUSDC
-          # USDT - syncDepositQueue + syncRedeemQueue
+          # USDT - syncDepositQueue + syncRedeemQueue + redeemQueue
           - args: [*usdt, 0]
             result: *earnUSDe_syncDepositQueueUSDT
           - args: [*usdt, 1]
             result: *earnUSDe_syncRedeemQueueUSDT
+          - args: [*usdt, 2]
+            result: *earnUSDe_redeemQueueUSDT
           # USDe - syncDepositQueue
           - args: [*usDe, 0]
             result: *earnUSDe_syncDepositQueueUSDe
-        queueLimit: 6
+        queueLimit: 7
         redeemQueueFactory: *redeemQueueFactory
         riskManager: *earnUSDe_riskManager
         shareManager: *earnUSDe_shareManager
         subvaultAt:
+          - args: [0]
+            result: *earnUSDe_subvault0
+          - args: [1]
+            result: *earnUSDe_subvault1
         subvaultFactory: *subvaultFactory
-        subvaults: 1
+        subvaults: 2
         supportedRoleAt:
           - args: [13]
             result: *ACCEPT_REPORT_ROLE
@@ -2258,6 +2320,29 @@ l1:
         vault: *ZERO_ADDRESS
         verifier: *ZERO_ADDRESS
 
+    earnUSDe_subvault1:
+      name: Subvault
+      address: *earnUSDe_subvault1
+      proxyName: TransparentUpgradeableProxy
+      implementation: *subvaultImplementation
+      proxyAdmin: "0xc5Fa6fa786AC6CE6fcC443C11eAE66bBC65C8664"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *subvaultImplementation
+          label: implementation
+      checks:
+        getStorageAt:
+        onERC721Received:
+        vault: *earnUSDe_vault
+        verifier: *earnUSDe_verifier1
+      implementationChecks:
+        getStorageAt:
+        onERC721Received:
+        vault: *ZERO_ADDRESS
+        verifier: *ZERO_ADDRESS
+
     earnUSDe_verifier0:
       name: Verifier
       address: *earnUSDe_verifier0
@@ -2280,7 +2365,46 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0x91d88b2bf915c1914e4ad0bffdc3710e2c65630c634aa80d348a0fbc14e97921"
+        merkleRoot: "0xf885de2f16a42ec7fd4bbae76be189a49b5659ad8c4cd525c969a634f3df16d4"
+        vault: *earnUSDe_vault
+        verifyCall:
+      implementationChecks:
+        ALLOW_CALL_ROLE: *ALLOW_CALL_ROLE
+        CALLER_ROLE: *CALLER_ROLE
+        DISALLOW_CALL_ROLE: *DISALLOW_CALL_ROLE
+        SET_MERKLE_ROOT_ROLE: *SET_MERKLE_ROOT_ROLE
+        allowedCallAt:
+        allowedCalls:
+        getVerificationResult:
+        hashCall:
+        isAllowedCall:
+        merkleRoot: *ZERO_BYTES32
+        vault: *ZERO_ADDRESS
+        verifyCall:
+
+    earnUSDe_verifier1:
+      name: Verifier
+      address: *earnUSDe_verifier1
+      proxyName: TransparentUpgradeableProxy
+      implementation: *verifierImplementation
+      proxyAdmin: "0x697ae09D68078124D2b0F85156035828Db6a209F"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *verifierImplementation
+          label: implementation
+      checks:
+        ALLOW_CALL_ROLE: *ALLOW_CALL_ROLE
+        CALLER_ROLE: *CALLER_ROLE
+        DISALLOW_CALL_ROLE: *DISALLOW_CALL_ROLE
+        SET_MERKLE_ROOT_ROLE: *SET_MERKLE_ROOT_ROLE
+        allowedCallAt:
+        allowedCalls: 0
+        getVerificationResult:
+        hashCall:
+        isAllowedCall:
+        merkleRoot: "0x8822021397b8d5bc422b2882573193fb06d16dcfeb15a8ddd6a17a85c97bfdae"
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
@@ -2342,6 +2466,36 @@ l1:
           label: implementation
       checks:
         asset: *usdc
+        batchAt:
+        canBeRemoved:
+        claimableOf:
+        # getState: [batchIterator, batchCount, totalDemandAssets, totalPendingShares]
+        getState:
+        requestsOf:
+        vault: *earnUSDe_vault
+      implementationChecks:
+        asset: *ZERO_ADDRESS
+        batchAt:
+        canBeRemoved:
+        claimableOf:
+        getState:
+        requestsOf:
+        vault: *ZERO_ADDRESS
+
+    earnUSDe_redeemQueueUSDT:
+      name: RedeemQueue
+      address: *earnUSDe_redeemQueueUSDT
+      proxyName: TransparentUpgradeableProxy
+      implementation: *redeemQueueImplementation
+      proxyAdmin: "0xC84cA285FA41D9E36E1348041050eDDe1cc0C143"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *redeemQueueImplementation
+          label: implementation
+      checks:
+        asset: *usdt
         batchAt:
         canBeRemoved:
         claimableOf:
@@ -2531,8 +2685,12 @@ l1:
           - args: [2]
             result: *usDe
           - args: [3]
+            result: "0x59bC9FaE5D62B19d4f8d07D758047aCb9EE19d34" # PT-srUSDe-22OCT2026
+          - args: [4]
+            result: *sUSDe
+          - args: [5]
             mustRevert: true
-        supportedAssets: 3
+        supportedAssets: 5
         validatePrice:
         vault: *earnUSDe_vault
       implementationChecks:
@@ -2793,8 +2951,8 @@ l1:
         *SM_CALLER_ROLE : [*mellowCurator]
         *ROUTER_ROLE : [*swapModuleRouter]
         *SET_SLIPPAGE_ROLE : []
-        *TOKEN_IN_ROLE : [*usdc, *usdt, *sUSDe, *usDe, *syrupUSDT]
-        *TOKEN_OUT_ROLE : [*usdc, *usdt, *sUSDe, *usDe, *syrupUSDT]
+        *TOKEN_IN_ROLE : [*usdc, *usdt, *sUSDe, *usDe, *syrupUSDT, *usdg]
+        *TOKEN_OUT_ROLE : [*usdc, *usdt, *sUSDe, *usDe, *syrupUSDT, *usdg]
 
     earnUSDe_timelockController:
       name: TimelockController
@@ -2876,7 +3034,7 @@ l1:
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4
+          - *mellowSigner4Replacement
         getStorageAt:
         getThreshold: *PROXY_ADMIN_THRESHOLD
         getTransactionHash:
@@ -2919,7 +3077,7 @@ l1:
         getModulesPaginated:
         getOwners:
           - *lidoSigner5
-          - *lidoSigner9
+          - *lidoSigner13
           - *lidoSigner6
           - *lidoSigner4
           - *lidoSigner2
@@ -2969,7 +3127,6 @@ l1:
         getOwners:
           - *lidoSigner13
           - *lidoSigner6
-          - *lidoSigner9
           - *lidoSigner2
           - *lidoSigner7
           - *lidoSigner12
@@ -3018,7 +3175,7 @@ l1:
           - *lidoSigner11
           - *lidoSigner6
           - *lidoSigner12
-          - *lidoSigner9
+          - *lidoSigner13
           - *lidoSigner7
         getStorageAt:
         getThreshold: *TREASURY_THRESHOLD
@@ -3065,7 +3222,7 @@ l1:
           - *lidoSigner6
           - *lidoSigner12
           - *lidoSigner1
-          - *lidoSigner9
+          - *lidoSigner13
         getStorageAt:
         getThreshold: *LIDO_PAUSER_THRESHOLD
         getTransactionHash:
@@ -3111,7 +3268,7 @@ l1:
         getOwners:
           - *extMellowSigner1
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
@@ -3160,7 +3317,7 @@ l1:
         getOwners:
           - *extMellowSigner1
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner4
@@ -3208,7 +3365,7 @@ l1:
         getOwners:
           - *extMellowSigner1
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
@@ -3256,7 +3413,7 @@ l1:
         getModulesPaginated:
         getOwners:
           - *extMellowSigner1
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *extMellowSigner3
           - *extMellowSigner4
           - *mellowSigner2
