@@ -104,6 +104,7 @@ deployed:
     - &earnUSDe_subvault1 "0x902FbA36Ca71b8FF947CB1A0fAE9b3a4f586Eb38"
     - &earnUSDe_verifier0 "0x87631dbf0224234107B593c874f63f577e1336Da"
     - &earnUSDe_verifier1 "0x837e702a45c57d6D713466D6C44f5274BDbFC05E"
+    - &earnUSDe_verifier2 "0x72A4a9c6d3eF29e23b19B0cBA159cb87730AA69F"
 
     # --- Lido Actors (multisigs) ---
     - &proxyAdmin "0x81698f87C6482bF1ce9bFcfC0F103C4A0Adf0Af0"
@@ -2291,7 +2292,7 @@ l1:
         *PULL_LIQUIDITY_ROLE : [*mellowCurator]
         *PUSH_LIQUIDITY_ROLE : [*mellowCurator]
         *SET_FLAGS_ROLE : [*earnUSDe_timelockController]
-        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController] # WARN: mellow_deployer must renounce this role on-chain (on-chain count is 2)
+        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController]
         *SET_QUEUE_STATUS_ROLE : [*earnUSDe_timelockController]
         *SUBMIT_REPORTS_ROLE : [*earnUSDe_oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*earnUSDe_oracleSubmitter]
@@ -2405,6 +2406,46 @@ l1:
         hashCall:
         isAllowedCall:
         merkleRoot: "0x8822021397b8d5bc422b2882573193fb06d16dcfeb15a8ddd6a17a85c97bfdae"
+        vault: *earnUSDe_vault
+        verifyCall:
+      implementationChecks:
+        ALLOW_CALL_ROLE: *ALLOW_CALL_ROLE
+        CALLER_ROLE: *CALLER_ROLE
+        DISALLOW_CALL_ROLE: *DISALLOW_CALL_ROLE
+        SET_MERKLE_ROOT_ROLE: *SET_MERKLE_ROOT_ROLE
+        allowedCallAt:
+        allowedCalls:
+        getVerificationResult:
+        hashCall:
+        isAllowedCall:
+        merkleRoot: *ZERO_BYTES32
+        vault: *ZERO_ADDRESS
+        verifyCall:
+
+    # No subvault uses this verifier yet.
+    earnUSDe_verifier2:
+      name: Verifier
+      address: *earnUSDe_verifier2
+      proxyName: TransparentUpgradeableProxy
+      implementation: *verifierImplementation
+      proxyAdmin: "0x83c58c51a17c6bD6096c6B03691b28092A03f574"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *verifierImplementation
+          label: implementation
+      checks:
+        ALLOW_CALL_ROLE: *ALLOW_CALL_ROLE
+        CALLER_ROLE: *CALLER_ROLE
+        DISALLOW_CALL_ROLE: *DISALLOW_CALL_ROLE
+        SET_MERKLE_ROOT_ROLE: *SET_MERKLE_ROOT_ROLE
+        allowedCallAt:
+        allowedCalls: 0
+        getVerificationResult:
+        hashCall:
+        isAllowedCall:
+        merkleRoot: *ZERO_BYTES32
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
