@@ -100,10 +100,10 @@ misc:
 
   # --- External Mellow signers ---
   - &extMellowSigner1 "0x78Eb634731bE1957D370BEcbbD254F427Af5D13b"
-  - &extMellowSigner2 "0xe49384e6Aca6A26c82Eaa161A9211fA60fEee3Ef"
   - &extMellowSigner3 "0x112C1aAB1463A32eD8B1f5F2e8b5244D876Ef740"
   - &extMellowSigner4 "0x1f3E4c3dBF27056CD7881D8eb376B1D7815757a6"
   - &extMellowSigner5 "0x5fa3B054D91aF2e1dC76124D7E774044697b942e"
+  - &extMellowSigner7 "0xD7345bcD09b1B22936C10C2a8dc3D67bbBfc509C"
 
   # --- Deployer ---
   - &deployer "0x5C0F3DE4ba6AD53bb8E27f965170A52671e525Bf"
@@ -378,7 +378,7 @@ l1:
         *CALLER_ROLE : [*curator]
         *PULL_LIQUIDITY_ROLE : [*curator]
         *PUSH_LIQUIDITY_ROLE : [*curator]
-        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController] # WARN: mellow_deployer must renounce this
+        *SET_MERKLE_ROOT_ROLE : [*earnUSDe_timelockController]
         *SUBMIT_REPORTS_ROLE : [*earnUSDe_oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*earnUSDe_oracleSubmitter]
         # Unused roles (verify 0 members)
@@ -446,7 +446,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: *ZERO_BYTES32
+        merkleRoot: "0xc417aa0b302c5d0b1b53495915aedb84037184a40c2caa6f5f62bd1accb2f05c"
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
@@ -764,12 +764,8 @@ l1:
     # === Admin Multisigs ===
     # =============================================
 
-    # WARN: on 2026-11-13 only the ProxyAdmin, LazyAdmin, and Treasury Safes have
-    # code on Arc. LazyAdmin and Treasury have the owners of Ethereum. The owners
-    # and the threshold of each other Safe are the launch state of the sibling chains.
-    # WARN: on 2026-11-16 the ProxyAdmin Safe on Arc is SafeL2 1.4.1 (migrated at
-    # nonce 0), 2 of 4, with mellowSigner1-4 only; it owns the ProxyAdmin of each
-    # vault proxy. The owners and the threshold below are the launch state.
+    # WARN: at Arc block 34120324, LidoPauser has no code. Its owners and
+    # threshold below remain the expected launch state.
     proxyAdmin_multisig:
       name: SafeL2
       address: *proxyAdmin
@@ -795,10 +791,10 @@ l1:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
-          - *lidoSigner3
-          - *lidoSigner2
-          - *lidoSigner4
           - *lidoSigner1
+          - *lidoSigner4
+          - *lidoSigner2
+          - *lidoSigner3
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
@@ -954,7 +950,9 @@ l1:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
-          - *extMellowSigner2
+          - *extMellowSigner1
+          - *extMellowSigner5
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
@@ -994,10 +992,10 @@ l1:
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner1
           - *mellowSigner2
           - *mellowSigner3
-          - *mellowSigner1
+          - *extMellowSigner7
           - *mellowSigner4
           - *extMellowSigner4
         getStorageAt:
@@ -1033,8 +1031,9 @@ l1:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
+          - *extMellowSigner7
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner1
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
@@ -1074,7 +1073,7 @@ l1:
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
           - *extMellowSigner1
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *extMellowSigner3
           - *extMellowSigner4
           - *mellowSigner2
