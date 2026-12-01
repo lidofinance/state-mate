@@ -383,9 +383,9 @@ l1:
         *SET_VAULT_LIMIT_ROLE : [*activeVaultAdmin]
         *SET_SUBVAULT_LIMIT_ROLE : [*activeVaultAdmin]
         *ALLOW_SUBVAULT_ASSETS_ROLE : [*activeVaultAdmin]
-        *CALLER_ROLE : [*earnUSDc_curatorAccount]
-        *PULL_LIQUIDITY_ROLE : [*earnUSDc_curatorAccount]
-        *PUSH_LIQUIDITY_ROLE : [*earnUSDc_curatorAccount]
+        *CALLER_ROLE : [*curator]
+        *PULL_LIQUIDITY_ROLE : [*curator]
+        *PUSH_LIQUIDITY_ROLE : [*curator]
         *SET_MERKLE_ROOT_ROLE : [*earnUSDc_timelockController]
         # Unused roles (verify 0 members)
         *CREATE_QUEUE_ROLE : []
@@ -547,7 +547,7 @@ l1:
         weth: *wmon
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*lazyVaultAdmin]
-        *SM_CALLER_ROLE : [*earnUSDc_curatorAccount]
+        *SM_CALLER_ROLE : [*curator]
         *ROUTER_ROLE : [*swapModuleRouter]
         *SET_SLIPPAGE_ROLE : []
         *TOKEN_IN_ROLE : [*wmon, *syrupUsdc]
