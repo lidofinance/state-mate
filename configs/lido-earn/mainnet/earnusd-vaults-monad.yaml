@@ -456,7 +456,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        # WARN: the tree is not published, mellowDeployer set this root directly
+        # WARN: mellowDeployer set this root directly, and its tree is in an unmerged pull request
         merkleRoot: "0x2fa46c6f02d45d0fd685440a26594974eabae0a7464f280141504549ebf31a41"
         vault: *earnUSDc_vault
         verifyCall:
@@ -1021,7 +1021,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
-        getOwners: # WARN: extMellowSigner1 and extMellowSigner5 are missing, they are owners on Ethereum
+        getOwners: # WARN: extMellowSigner1, extMellowSigner5 and extMellowSigner7 are missing and extMellowSigner2 is extra, compared with Ethereum
           - *extMellowSigner2
           - *mellowSigner2
           - *mellowSigner3
@@ -1060,7 +1060,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
-        getOwners: # WARN: extMellowSigner1 is missing and mellowSigner1 is extra, compared with Ethereum
+        getOwners: # WARN: extMellowSigner1 and extMellowSigner7 are missing, mellowSigner1 and extMellowSigner2 are extra, compared with Ethereum
           - *extMellowSigner5
           - *extMellowSigner2
           - *mellowSigner2
@@ -1100,7 +1100,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
-        getOwners: # WARN: extMellowSigner1 is missing, it is an owner on Ethereum
+        getOwners: # WARN: extMellowSigner1 and extMellowSigner7 are missing and extMellowSigner2 is extra, compared with Ethereum
           - *extMellowSigner5
           - *extMellowSigner2
           - *mellowSigner2
@@ -1140,7 +1140,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
-        getOwners:
+        getOwners: # WARN: extMellowSigner7 is missing and extMellowSigner2 is extra, compared with Ethereum
           - *extMellowSigner1
           - *extMellowSigner2
           - *extMellowSigner3
