@@ -2366,7 +2366,9 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0xf885de2f16a42ec7fd4bbae76be189a49b5659ad8c4cd525c969a634f3df16d4"
+        # WARN: the result of Safe tx 0x2d1423e270803f39ab600a0aaa43f7ffd1e8817bfdafd5968898e5069cd55ef5 (nonce 50).
+        # Until it executes, this check fails.
+        merkleRoot: "0x8ec00ac7924cace3db7ec44ef0413ee65b29a80cb9c68531e74668b71788c325"
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
