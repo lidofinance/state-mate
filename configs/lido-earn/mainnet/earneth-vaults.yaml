@@ -448,6 +448,10 @@ l1:
         subvaultFactory: *subvaultFactory
         subvaults: 2
         supportedRoleAt:
+          # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+          # Until it executes, this check fails.
+          - args: [15]
+            result: *SET_SYNC_REDEEM_PARAMS_ROLE
           - args: [14]
             result: *SET_SECURITY_PARAMS_ROLE
           - args: [13]
@@ -478,7 +482,9 @@ l1:
             result: *SET_VAULT_LIMIT_ROLE
           - args: [0]
             result: *DEFAULT_ADMIN_ROLE
-        supportedRoles: 15
+        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+        # Until it executes, this check fails.
+        supportedRoles: 16
         supportsInterface:
         verifierFactory: *verifierFactory
       implementationChecks:
@@ -544,6 +550,9 @@ l1:
         *SUBMIT_REPORTS_ROLE : [*oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*oracleSubmitter]
         *SET_SECURITY_PARAMS_ROLE : [*lazyVaultAdmin]
+        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+        # Until it executes, this check fails.
+        *SET_SYNC_REDEEM_PARAMS_ROLE : [*lazyVaultAdmin]
 
     depositQueueETH:
       name: DepositQueue
@@ -770,8 +779,9 @@ l1:
         # [usage, remainingDailyLimit] — both move with every redeem
         remainingDailyLimit:
         # [penaltyD6, maxAge, usage, dailyLimit, latestRequestTimestamp]
-        # Daily limit updated in 0xbca272d591513cdaff6a0ff81b16596015e38adb4b6e9203d0b4a6637e09817a.
-        syncRedeemParams: [0, 86400, null, 319090028836817145600, null]
+        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+        # Until it executes, this check fails.
+        syncRedeemParams: [0, 86400, null, 0, null]
         vault: *vault
       implementationChecks:
         SET_SYNC_REDEEM_PARAMS_ROLE: *SET_SYNC_REDEEM_PARAMS_ROLE
