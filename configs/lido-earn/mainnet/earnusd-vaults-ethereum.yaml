@@ -478,9 +478,13 @@ l1:
             result: *DEFAULT_ADMIN_ROLE
           - args: [14]
             result: *SET_SECURITY_PARAMS_ROLE
+          # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+          # Until it executes, these checks fail.
           - args: [15]
+            result: *SET_SYNC_REDEEM_PARAMS_ROLE
+          - args: [16]
             mustRevert: true
-        supportedRoles: 15
+        supportedRoles: 16
         supportsInterface:
         verifierFactory: *verifierFactory
       implementationChecks:
@@ -546,6 +550,9 @@ l1:
         *SUBMIT_REPORTS_ROLE : [*earnUSD_oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*earnUSD_oracleSubmitter]
         *SET_SECURITY_PARAMS_ROLE : [*lazyVaultAdmin]
+        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+        # Until it executes, this check fails.
+        *SET_SYNC_REDEEM_PARAMS_ROLE : [*lazyVaultAdmin]
 
     earnUSD_subvault0:
       name: Subvault
@@ -780,7 +787,9 @@ l1:
         # [usage, remainingDailyLimit] — both move with every redeem
         remainingDailyLimit:
         # [penaltyD6, maxAge, usage, dailyLimit, latestRequestTimestamp]
-        syncRedeemParams: [0, 86400, null, 11999999999999999923200, null]
+        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
+        # Until it executes, this check fails.
+        syncRedeemParams: [0, 86400, null, 0, null]
         vault: *earnUSD_vault
       implementationChecks:
         SET_SYNC_REDEEM_PARAMS_ROLE: *SET_SYNC_REDEEM_PARAMS_ROLE
