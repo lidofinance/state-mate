@@ -448,6 +448,8 @@ l1:
         subvaultFactory: *subvaultFactory
         subvaults: 2
         supportedRoleAt:
+          - args: [15]
+            result: *SET_SYNC_REDEEM_PARAMS_ROLE
           - args: [14]
             result: *SET_SECURITY_PARAMS_ROLE
           - args: [13]
@@ -478,7 +480,7 @@ l1:
             result: *SET_VAULT_LIMIT_ROLE
           - args: [0]
             result: *DEFAULT_ADMIN_ROLE
-        supportedRoles: 15
+        supportedRoles: 16
         supportsInterface:
         verifierFactory: *verifierFactory
       implementationChecks:
@@ -539,11 +541,12 @@ l1:
         *PULL_LIQUIDITY_ROLE : [*curator]
         *PUSH_LIQUIDITY_ROLE : [*curator]
         *SET_FLAGS_ROLE : [*timelockController]
-        *SET_MERKLE_ROOT_ROLE : [*timelockController]
+        *SET_MERKLE_ROOT_ROLE : [*timelockController, *lazyVaultAdmin]
         *SET_QUEUE_STATUS_ROLE : [*timelockController, *lazyVaultAdmin]
         *SUBMIT_REPORTS_ROLE : [*oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*oracleSubmitter]
         *SET_SECURITY_PARAMS_ROLE : [*lazyVaultAdmin]
+        *SET_SYNC_REDEEM_PARAMS_ROLE : [*lazyVaultAdmin]
 
     depositQueueETH:
       name: DepositQueue
@@ -770,8 +773,8 @@ l1:
         # [usage, remainingDailyLimit] — both move with every redeem
         remainingDailyLimit:
         # [penaltyD6, maxAge, usage, dailyLimit, latestRequestTimestamp]
-        # Daily limit updated in 0xbca272d591513cdaff6a0ff81b16596015e38adb4b6e9203d0b4a6637e09817a.
-        syncRedeemParams: [0, 86400, null, 319090028836817145600, null]
+        # Daily limit updated in 0x7a9c55f01ef57ec9c29c387c10ce705d0ba861228f286dde3066ca66c262f908.
+        syncRedeemParams: [0, 86400, null, 0, null]
         vault: *vault
       implementationChecks:
         SET_SYNC_REDEEM_PARAMS_ROLE: *SET_SYNC_REDEEM_PARAMS_ROLE
@@ -1312,7 +1315,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0xd0b21cbe6de6f9a8f2c6054f7fe36368ecde98f0d9ac746f883fa257a7f001ca"
+        merkleRoot: "0xb770cb69eceb6d94ea6b8f8b3cfd83daac29746932017c671f90d1a101ab155a"
         vault: *vault
         verifyCall:
       implementationChecks:
