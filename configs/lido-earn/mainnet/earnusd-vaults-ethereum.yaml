@@ -478,8 +478,6 @@ l1:
             result: *DEFAULT_ADMIN_ROLE
           - args: [14]
             result: *SET_SECURITY_PARAMS_ROLE
-          # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
-          # Until it executes, these checks fail.
           - args: [15]
             result: *SET_SYNC_REDEEM_PARAMS_ROLE
           - args: [16]
@@ -550,8 +548,6 @@ l1:
         *SUBMIT_REPORTS_ROLE : [*earnUSD_oracleSubmitter]
         *ACCEPT_REPORT_ROLE : [*earnUSD_oracleSubmitter]
         *SET_SECURITY_PARAMS_ROLE : [*lazyVaultAdmin]
-        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
-        # Until it executes, this check fails.
         *SET_SYNC_REDEEM_PARAMS_ROLE : [*lazyVaultAdmin]
 
     earnUSD_subvault0:
@@ -787,8 +783,6 @@ l1:
         # [usage, remainingDailyLimit] — both move with every redeem
         remainingDailyLimit:
         # [penaltyD6, maxAge, usage, dailyLimit, latestRequestTimestamp]
-        # WARN: the result of Safe tx 0xae6b226a3326466b3868494e4bb51e1d492a141b4ddda3909bcfc6b223e66b87 (nonce 49).
-        # Until it executes, this check fails.
         syncRedeemParams: [0, 86400, null, 0, null]
         vault: *earnUSD_vault
       implementationChecks:
@@ -2375,8 +2369,6 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        # WARN: the result of Safe tx 0x2d1423e270803f39ab600a0aaa43f7ffd1e8817bfdafd5968898e5069cd55ef5 (nonce 50).
-        # Until it executes, this check fails.
         merkleRoot: "0x8ec00ac7924cace3db7ec44ef0413ee65b29a80cb9c68531e74668b71788c325"
         vault: *earnUSDe_vault
         verifyCall:
