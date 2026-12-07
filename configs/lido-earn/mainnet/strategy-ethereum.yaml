@@ -2547,8 +2547,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        # Set on 2026-10-28 by lazyVaultAdmin tx 0x02f1eba0e92b1b8afe7ef9a8abf994d0d9a8cecd2f0432dd8431e4e4d19298a7
-        # The Aave V3 leaves name subvault5 as onBehalfOf and as the withdraw recipient, not subvault7
+        # Set on 2026-12-03 by lazyVaultAdmin tx 0xc6995dc671923c200d36f896bc1465288c58ea40218baa5716ab4acb65e5e76b
         merkleRoot: "0xc43c55adef4ca02e62fdd09070506d0057e90a95353baa32fe67685a510d4f36"
         vault: *vault
         verifyCall:
