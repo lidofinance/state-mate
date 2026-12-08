@@ -22,7 +22,8 @@ parameters:
   - &mellowSigner2 "0x185111c113d9B19Ea4C424D3cD8628A1ee09Be6A"
   - &mellowSigner3 "0x06C3992a6067bEA8FB3Af7F004EdEbC13656761F"
   - &mellowSigner4 "0x8888843c607F4Bbd6aD72128F478085256Bdd15D"
-  - &mellowSigner4Replacement "0x0C61C2a0DdD48C499e2732fE9D91cE56c195DBC3"
+  - &mellowSigner5 "0xb3b8A71B7336ae229E3867E0640Ed038aaa708D5"
+  - &mellowSigner6 "0x0C61C2a0DdD48C499e2732fE9D91cE56c195DBC3"
 
   # --- Lido signers ---
   - &lidoSigner1 "0x59F8D74Fe49d5ebEAc069E3baf07eB4b614BD5A7"
@@ -36,7 +37,6 @@ parameters:
   - &extMellowSigner3 "0x112C1aAB1463A32eD8B1f5F2e8b5244D876Ef740"
   - &extMellowSigner4 "0x1f3E4c3dBF27056CD7881D8eb376B1D7815757a6"
   - &extMellowSigner5 "0x5fa3B054D91aF2e1dC76124D7E774044697b942e"
-  - &extMellowSigner6 "0xE18c9C6250a6a4A82569F7dc46a7eeCc34A15112"
   - &extMellowSigner7 "0xD7345bcD09b1B22936C10C2a8dc3D67bbBfc509C"
 
   # --- Ext Lido signers ---
@@ -2235,7 +2235,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0x5dcde2b5ebae9e24afe2adbb45136c4347e7d63d3715608035aebccb6491166b"
+        merkleRoot: "0x687a31f420a499c302586b24f496c696e5b18b872a192b6b4cad5b92861a06aa"
         vault: *vault
         verifyCall:
       implementationChecks:
@@ -2496,7 +2496,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: "0x0af2e0c9cb4af529fac7f8b0b43ad359ca34c60d9bac4f46958ca826c8d35e7c"
+        merkleRoot: "0x1451f62d98f0469f571593c2b4fe120a96bffd92ba8ea9089b3986b5ed78609d"
         vault: *vault
         verifyCall:
       implementationChecks:
@@ -2548,9 +2548,8 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        # Set on 2026-10-28 by lazyVaultAdmin tx 0x02f1eba0e92b1b8afe7ef9a8abf994d0d9a8cecd2f0432dd8431e4e4d19298a7
-        # The Aave V3 leaves name subvault5 as onBehalfOf and as the withdraw recipient, not subvault7
-        merkleRoot: "0xc0f13e8bc6943d958aadeec26104096411ad6cc94c71bd1c34c645d1933c7c14"
+        # Set on 2026-12-03 by lazyVaultAdmin tx 0xc6995dc671923c200d36f896bc1465288c58ea40218baa5716ab4acb65e5e76b
+        merkleRoot: "0xc43c55adef4ca02e62fdd09070506d0057e90a95353baa32fe67685a510d4f36"
         vault: *vault
         verifyCall:
       implementationChecks:
@@ -2692,7 +2691,7 @@ l1:
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
         getStorageAt:
         getThreshold: *PROXY_ADMIN_THRESHOLD
         getTransactionHash:
@@ -2734,12 +2733,12 @@ l1:
         getModulesPaginated:
         getOwners:
           - *extMellowSigner1
-          - *extMellowSigner6
+          - *extMellowSigner7
           - *extMellowSigner3
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
           - *extMellowSigner4
         getStorageAt:
         getThreshold: *LAZY_VAULT_ADMIN_THRESHOLD
@@ -2783,11 +2782,11 @@ l1:
         getOwners:
           - *extMellowSigner1
           - *extMellowSigner5
-          - *extMellowSigner2
+          - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
           - *extMellowSigner4
         getStorageAt:
         getThreshold: *ACTIVE_VAULT_ADMIN_THRESHOLD
@@ -2834,7 +2833,7 @@ l1:
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
           - *extMellowSigner4
         getStorageAt:
         getThreshold: *ORACLE_UPDATER_THRESHOLD
@@ -2881,8 +2880,8 @@ l1:
           - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
-          - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner5
+          - *mellowSigner6
           - *extMellowSigner4
         getStorageAt:
         getThreshold: *CURATOR_THRESHOLD
@@ -3020,7 +3019,7 @@ l1:
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
         getStorageAt:
         getThreshold: *MELLOW_PAUSER_THRESHOLD
         getTransactionHash:
