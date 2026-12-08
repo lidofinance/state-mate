@@ -102,6 +102,7 @@ deployed:
     - &earnUSDe_swapModule0 "0xC99DaA2dC366cFd115130a0b7D21Df01CB5FcF7b"
     - &earnUSDe_subvault0 "0x31B7d5A2B1CE1871Dd642F6aeCC0Ef68d126B95A"
     - &earnUSDe_subvault1 "0x902FbA36Ca71b8FF947CB1A0fAE9b3a4f586Eb38"
+    - &earnUSDe_subvault2 "0x67C3b4E8A1beA52e2a5e3311cc1962379022257A"
     - &earnUSDe_verifier0 "0x87631dbf0224234107B593c874f63f577e1336Da"
     - &earnUSDe_verifier1 "0x837e702a45c57d6D713466D6C44f5274BDbFC05E"
     - &earnUSDe_verifier2 "0x72A4a9c6d3eF29e23b19B0cBA159cb87730AA69F"
@@ -162,7 +163,8 @@ misc:
   - &mellowSigner2 "0x185111c113d9B19Ea4C424D3cD8628A1ee09Be6A"
   - &mellowSigner3 "0x06C3992a6067bEA8FB3Af7F004EdEbC13656761F"
   - &mellowSigner4 "0x8888843c607F4Bbd6aD72128F478085256Bdd15D"
-  - &mellowSigner4Replacement "0x0C61C2a0DdD48C499e2732fE9D91cE56c195DBC3"
+  - &mellowSigner5 "0xb3b8A71B7336ae229E3867E0640Ed038aaa708D5"
+  - &mellowSigner6 "0x0C61C2a0DdD48C499e2732fE9D91cE56c195DBC3"
 
   # --- Ext Mellow signers ---
   - &extMellowSigner1 "0x78Eb634731bE1957D370BEcbbD254F427Af5D13b"
@@ -2141,6 +2143,8 @@ l1:
             result: true
           - args: [*earnUSDe_subvault1]
             result: true
+          - args: [*earnUSDe_subvault2]
+            result: true
         hasSupportedRole:
         isDepositQueue:
           - args: [*earnUSDe_syncDepositQueueUSDC]
@@ -2201,8 +2205,10 @@ l1:
             result: *earnUSDe_subvault0
           - args: [1]
             result: *earnUSDe_subvault1
+          - args: [2]
+            result: *earnUSDe_subvault2
         subvaultFactory: *subvaultFactory
-        subvaults: 2
+        subvaults: 3
         supportedRoleAt:
           - args: [13]
             result: *ACCEPT_REPORT_ROLE
@@ -2347,6 +2353,29 @@ l1:
         vault: *ZERO_ADDRESS
         verifier: *ZERO_ADDRESS
 
+    earnUSDe_subvault2:
+      name: Subvault
+      address: *earnUSDe_subvault2
+      proxyName: TransparentUpgradeableProxy
+      implementation: *subvaultImplementation
+      proxyAdmin: "0xB1A8d48b3439E6d065C0858de88d785184A5A352"
+      proxyAdminOwner: *proxyAdmin
+      proxyChecks: {}
+      storage:
+        - slot: *EIP1967_IMPLEMENTATION_SLOT
+          expected: *subvaultImplementation
+          label: implementation
+      checks:
+        getStorageAt:
+        onERC721Received:
+        vault: *earnUSDe_vault
+        verifier: *earnUSDe_verifier2
+      implementationChecks:
+        getStorageAt:
+        onERC721Received:
+        vault: *ZERO_ADDRESS
+        verifier: *ZERO_ADDRESS
+
     earnUSDe_verifier0:
       name: Verifier
       address: *earnUSDe_verifier0
@@ -2425,7 +2454,6 @@ l1:
         vault: *ZERO_ADDRESS
         verifyCall:
 
-    # No subvault uses this verifier yet.
     earnUSDe_verifier2:
       name: Verifier
       address: *earnUSDe_verifier2
@@ -3078,7 +3106,7 @@ l1:
           - *mellowSigner2
           - *mellowSigner3
           - *mellowSigner1
-          - *mellowSigner4Replacement
+          - *mellowSigner6
         getStorageAt:
         getThreshold: *PROXY_ADMIN_THRESHOLD
         getTransactionHash:
@@ -3359,6 +3387,7 @@ l1:
         getChainId: 1
         getModulesPaginated:
         getOwners:
+          - *mellowSigner5
           - *extMellowSigner1
           - *extMellowSigner5
           - *extMellowSigner7
@@ -3412,7 +3441,7 @@ l1:
           - *extMellowSigner7
           - *mellowSigner2
           - *mellowSigner3
-          - *mellowSigner1
+          - *mellowSigner5
           - *mellowSigner4
           - *extMellowSigner4
         getStorageAt:
