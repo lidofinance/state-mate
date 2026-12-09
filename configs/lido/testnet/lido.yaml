@@ -340,6 +340,7 @@ eoa:
   - &curatedModuleManager "0xF865A1d43D36c713B4DA085f32b7d1e9739B9275"
   - &circuitBreakerCommittee "0x83BCE68B4e8b7071b2a664a26e6D3Bc17eEe3102"
   - &topUpGatewayTopUpper "0x9b186cE78Ddd6fF098b4a533Dd17a139e1FFeD76"
+  - &topUpGatewayTopUpperNext "0x992650E193950Ef9643C995aBd0079e2491dD4F1"
 
 roles:
   - &DEFAULT_ADMIN_ROLE "0x0000000000000000000000000000000000000000000000000000000000000000"
@@ -3178,7 +3179,9 @@ l1:
         getCooldown: 172800
         getDelegate: *topUpGatewayTopUpper
         # [delegate, activeFrom]
-        getPendingDelegate: [*ZERO_ADDRESS, 0]
+        # ack: the owner nominated topUpGatewayTopUpperNext in tx 0xfc8255c7…3051. At activeFrom
+        # (2026-12-10 17:46:48 UTC) getDelegate returns it and this returns [*ZERO_ADDRESS, 0].
+        getPendingDelegate: [*topUpGatewayTopUpperNext, 1796924808]
         isTerminated: false
         isValidSignature: null
         owner: *topUpGatewayDelegationOwner
