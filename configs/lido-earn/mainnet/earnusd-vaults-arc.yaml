@@ -886,8 +886,9 @@ l1:
         nonce:
         signedMessages:
 
-    # WARN: at Arc block 34120324, LidoPauser has no code. Its owners and
-    # threshold below remain the expected launch state.
+    # WARN: at Arc block 35483723, LidoPauser has the owners of the Robinhood LidoPauser
+    # before its rotation: 0x04e7…41cf, 0xc7a8…C8CD and skelneko 0x75D9…24cD in place of
+    # lidoSigner6, lidoSigner12 and lidoSigner13. Until the owners change, getOwners fails.
     lidoPauser_multisig:
       name: SafeL2
       address: *lidoPauser
