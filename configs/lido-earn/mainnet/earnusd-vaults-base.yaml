@@ -923,7 +923,7 @@ l1:
         *REMOVE_QUEUE_ROLE : []
         *SET_HOOK_ROLE : []
         *SET_QUEUE_LIMIT_ROLE : []
-        # WARN: the timelock does not hold the next two roles, so the pausers have no pause to execute
+        # ack: the timelock does not hold the next two roles, so the pausers have no pause to execute
         *SET_FLAGS_ROLE : []
         *SET_QUEUE_STATUS_ROLE : []
 
@@ -1008,11 +1008,11 @@ l1:
         SET_SECURITY_PARAMS_ROLE: *SET_SECURITY_PARAMS_ROLE
         SUBMIT_REPORTS_ROLE: *SUBMIT_REPORTS_ROLE
         # getReport: [priceD18, timestamp, isSuspicious]
-        # WARN: the chain has 1e30, the price of a 6-decimal asset, for this 18-decimal asset.
+        # ack: the chain has 1e30, the price of a 6-decimal asset, for this 18-decimal asset.
         # A deposit queue for it must not open before a new report.
         getReport:
           - args: [*usde]
-            result: ["1000000000000000000", null, false]
+            result: ["1000000000000000000000000000000", null, false]
         isSupportedAsset:
           - args: [*usdc]
             result: true

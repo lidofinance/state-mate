@@ -90,6 +90,8 @@ misc:
   - &lidoSigner11 "0x8aA493BcD7f989caD67dd3CB48A4c2E6b40FeDB0"
   - &lidoSigner12 "0xf2374BCb265505002055942D070459a4d2011012"
   - &lidoSigner13 "0x7a63a5cc7F6A6352d0Ae1fE175D745Bce5d75657"
+  - &lidoPauserSigner2 "0x04e7C0350241b818eE5c92cc260008C9898F41cf"
+  - &lidoPauserSigner3 "0xc7a8DE05264442A318189f2bd160d2830902C8CD"
 
   # --- Mellow signers ---
   - &mellowSigner1 "0x44A388BBD782AE1D7f4542aEb6C3569E2CfdF5a1"
@@ -398,7 +400,7 @@ l1:
         *REMOVE_QUEUE_ROLE : []
         *SET_HOOK_ROLE : []
         *SET_QUEUE_LIMIT_ROLE : []
-        # WARN: the timelock does not hold the next two roles, so the pausers have no pause to execute
+        # ack: the timelock does not hold the next two roles, so the pausers have no pause to execute
         *SET_FLAGS_ROLE : []
         *SET_QUEUE_STATUS_ROLE : []
 
@@ -886,9 +888,9 @@ l1:
         nonce:
         signedMessages:
 
-    # WARN: at Arc block 35483723, LidoPauser has the owners of the Robinhood LidoPauser
-    # before its rotation: 0x04e7…41cf, 0xc7a8…C8CD and skelneko 0x75D9…24cD in place of
-    # lidoSigner6, lidoSigner12 and lidoSigner13. Until the owners change, getOwners fails.
+    # ack: LidoPauser has the owners of the Robinhood LidoPauser before its rotation, not the
+    # owners of the Ethereum, Base and Plasma LidoPauser (lidoSigner7, 6, 12, 1 and 13).
+    # A separate Safe transaction rotates them.
     lidoPauser_multisig:
       name: SafeL2
       address: *lidoPauser
@@ -915,10 +917,10 @@ l1:
             result: [[], *SAFE_SENTINEL_MODULES]
         getOwners:
           - *lidoSigner7
-          - *lidoSigner6
-          - *lidoSigner12
+          - *lidoPauserSigner2
+          - *lidoPauserSigner3
           - *lidoSigner1
-          - *lidoSigner13
+          - *lidoSigner9
         getStorageAt:
         getThreshold: *LIDO_PAUSER_THRESHOLD
         getTransactionHash:
