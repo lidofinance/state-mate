@@ -985,6 +985,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
+        # ack: the Curator has a different owner set on each network: 3/8 on Ethereum, 3/7 on Base, Arbitrum and Arc
         getOwners:
           - *extMellowSigner5
           - *extMellowSigner2

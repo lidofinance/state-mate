@@ -449,6 +449,8 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
+        # ack: the tree of permission-builder#65 has ccipSend{value: any} for syrupUSDC to Ethereum. The native
+        # coin of Arc is USDC, and the CCIP Router keeps the full msg.value as the fee.
         merkleRoot: "0xc417aa0b302c5d0b1b53495915aedb84037184a40c2caa6f5f62bd1accb2f05c"
         vault: *earnUSDe_vault
         verifyCall:
@@ -890,7 +892,7 @@ l1:
 
     # ack: LidoPauser has the owners of the Robinhood LidoPauser before its rotation, not the
     # owners of the Ethereum, Base and Plasma LidoPauser (lidoSigner7, 6, 12, 1 and 13).
-    # A separate Safe transaction rotates them.
+    # The rotation Safe transaction is not proposed yet.
     lidoPauser_multisig:
       name: SafeL2
       address: *lidoPauser
@@ -994,6 +996,7 @@ l1:
         getModulesPaginated:
           - args: [*SAFE_SENTINEL_MODULES, 10]
             result: [[], *SAFE_SENTINEL_MODULES]
+        # ack: the Curator has a different owner set on each network: 3/8 on Ethereum, 3/7 on Base, Arbitrum and Arc
         getOwners:
           - *extMellowSigner5
           - *extMellowSigner1

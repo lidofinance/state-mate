@@ -1467,6 +1467,7 @@ l1:
         encodeTransactionData:
         getChainId: 8453
         getModulesPaginated:
+        # ack: the Curator has a different owner set on each network: 3/8 on Ethereum, 3/7 on Base, Arbitrum and Arc
         getOwners:
           - *extMellowSigner5
           - *extMellowSigner7
