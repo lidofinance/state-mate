@@ -334,6 +334,8 @@ l1:
             result: *redirectingDepositHook
           - args: [*earnUSD_redeemQueueUSDC]
             result: *basicRedeemHook
+          - args: [*earnUSD_syncRedeemQueueUSDC]
+            result: *basicRedeemHook
           - args: [*earnUSD_depositQueueUSDT]
             result: *redirectingDepositHook
           - args: [*earnUSD_syncDepositQueueUSDT]
