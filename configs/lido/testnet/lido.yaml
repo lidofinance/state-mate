@@ -166,6 +166,9 @@ deployed:
     - &easyTrack "0x284D91a7D47850d21A6DEaaC6E538AC7E5E6fc2a"
     - &evmScriptExecutor "0x79a20FD0FA36453B2F45eAbab19bfef43575Ba9E"
 
+    # --- Committees (Safe msigs) ---
+    - &csmCommittee "0x39eA5eB5671E8629654659cf5fac094C91CEa8c1"
+
     # ------
     - &apmRegistryFactory "0xcA98541C98bCd77123eE74C4a37b8BDfd792C4b6"
     - &daoFactory "0xb1833a044f74d4b37d8230941eBA11368999e057"
@@ -182,7 +185,7 @@ misc:
   - &csPermissionlessGate "0x1773b2Ff99A030F6000554Cb8A5Ec93145650cbA"
   - &csEjector "0x777bd76326E4aDcD353b03AD45b33BAF41048476"
   - &curatedCircuitBreakerPauser "0x84DffcfB232594975C608DE92544Ff239a24c9E9"
-  - &csmCircuitBreakerPauser "0x39eA5eB5671E8629654659cf5fac094C91CEa8c1"
+  - &safeL2Singleton_1_5_0 "0xEdd160fEBBD92E350D4D398fb636302fccd67C7e"
   - &curatedExitPenalties "0xad79e1d3B380cEb1a0e188fBAB91f85A446E9E54"
   - &curatedFeeDistributor "0x0ced6de191E2A15f7BBAf9E32307626C9f6BD0Cd"
   - &curatedParametersRegistry "0xefb8e4091A75C4828826bf64595F392f87A07b37"
@@ -1258,7 +1261,7 @@ l1:
         supportsInterface: null
         totalBondShares: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_MANAGE_BOND_CURVES_ROLE : []
         *CS_SET_BOND_CURVE_ROLE : [*csVettedGate, *identifiedDvtClusterGate, *csmManager]
         *CS_RECOVERER_ROLE : []
@@ -1394,7 +1397,7 @@ l1:
         onWithdrawalCredentialsChanged: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_CREATE_NODE_OPERATOR_ROLE : [*csVettedGate, *permissionlessGate, *identifiedDvtClusterGate]
         *CS_MANAGE_TOP_UP_QUEUE_ROLE : []
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
@@ -1484,7 +1487,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_MANAGE_CURVE_PARAMETERS_ROLE : []
         *CS_MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE : [*csmManager]
         *CS_MANAGE_KEYS_LIMIT_ROLE : []
@@ -1539,7 +1542,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE : []
         *CS_ORACLE_MANAGE_CONSENSUS_VERSION_ROLE : []
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
@@ -1596,7 +1599,7 @@ l1:
         treeCid: null
         treeRoot: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_RECOVERER_ROLE : []
       implementationChecks:
         ACCOUNTING: *csAccounting
@@ -1666,7 +1669,7 @@ l1:
         treeRoot: null
         verifyProof: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
       implementationChecks:
         ACCOUNTING: *csAccounting
         DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
@@ -1694,7 +1697,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_RECOVERER_ROLE : []
 
     CSVettedGate:
@@ -1732,7 +1735,7 @@ l1:
         treeRoot: null
         verifyProof: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RECOVERER_ROLE : []
         *CS_RESUME_ROLE : [*resealManager]
@@ -1787,7 +1790,7 @@ l1:
         treeRoot: null
         verifyProof: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RECOVERER_ROLE : []
         *CS_RESUME_ROLE : [*resealManager]
@@ -1845,7 +1848,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RESUME_ROLE : [*resealManager]
 
@@ -1873,7 +1876,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RECOVERER_ROLE : []
         *CS_RESUME_ROLE : [*resealManager]
@@ -1914,7 +1917,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *DISABLE_CONSENSUS_ROLE : []
         *MANAGE_FAST_LANE_CONFIG_ROLE : [*oracleManager, *superManager]
         *MANAGE_FRAME_CONFIG_ROLE : [*oracleManager, *superManager, *csmManager]
@@ -1992,7 +1995,7 @@ l1:
         onWithdrawalCredentialsChanged: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_CREATE_NODE_OPERATOR_ROLE : [*csm0x02PermissionlessGate]
         *CS_MANAGE_TOP_UP_QUEUE_ROLE : []
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
@@ -2101,7 +2104,7 @@ l1:
         supportsInterface: null
         totalBondShares: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_MANAGE_BOND_CURVES_ROLE : []
         *CS_SET_BOND_CURVE_ROLE : []
         *CS_RECOVERER_ROLE : []
@@ -2184,7 +2187,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_MANAGE_CURVE_PARAMETERS_ROLE : []
         *CS_MANAGE_GENERAL_PENALTIES_AND_CHARGES_ROLE : [*csmManager]
         *CS_MANAGE_KEYS_LIMIT_ROLE : []
@@ -2239,7 +2242,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE : []
         *CS_ORACLE_MANAGE_CONSENSUS_VERSION_ROLE : []
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
@@ -2296,7 +2299,7 @@ l1:
         treeCid: null
         treeRoot: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_RECOVERER_ROLE : []
       implementationChecks:
         ACCOUNTING: *csm0x02Accounting
@@ -2366,7 +2369,7 @@ l1:
         treeRoot: null
         verifyProof: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
       implementationChecks:
         ACCOUNTING: *csm0x02Accounting
         DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
@@ -2394,7 +2397,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_RECOVERER_ROLE : []
 
     csm0x02Verifier:
@@ -2435,7 +2438,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RESUME_ROLE : [*resealManager]
 
@@ -2463,7 +2466,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*resealManager, *circuitBreaker]
         *CS_RECOVERER_ROLE : []
         *CS_RESUME_ROLE : [*resealManager]
@@ -2505,7 +2508,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *DISABLE_CONSENSUS_ROLE : []
         *MANAGE_FAST_LANE_CONFIG_ROLE : []
         *MANAGE_FRAME_CONFIG_ROLE : []
@@ -2584,7 +2587,7 @@ l1:
         onWithdrawalCredentialsChanged: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_CREATE_NODE_OPERATOR_ROLE :
           [
             *curatedOperatorManager1,
@@ -2699,7 +2702,7 @@ l1:
         supportsInterface: null
         totalBondShares: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_MANAGE_BOND_CURVES_ROLE : []
         *CS_PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *CS_RECOVERER_ROLE : []
@@ -2769,7 +2772,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_ORACLE_MANAGE_CONSENSUS_CONTRACT_ROLE : []
         *CS_ORACLE_MANAGE_CONSENSUS_VERSION_ROLE : []
         *CS_PAUSE_ROLE : [*circuitBreaker, *resealManager]
@@ -2827,7 +2830,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *CS_RESUME_ROLE : [*resealManager]
 
@@ -2855,7 +2858,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *CS_PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *CS_RECOVERER_ROLE : []
         *CS_RESUME_ROLE : [*resealManager]
@@ -2897,7 +2900,7 @@ l1:
         hasRole: null
         supportsInterface: null
       ozAcl:
-        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmManager]
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent, *csmCommittee]
         *DISABLE_CONSENSUS_ROLE : []
         *MANAGE_FAST_LANE_CONFIG_ROLE : []
         *MANAGE_FRAME_CONFIG_ROLE : []
@@ -4835,9 +4838,9 @@ l1:
           - args: [*csEjector]
             result: *csmManager
           - args: [*verifierV3]
-            result: *csmCircuitBreakerPauser
+            result: *csmCommittee
           - args: [*csm0x02Verifier]
-            result: *csmCircuitBreakerPauser
+            result: *csmCommittee
           - args: [*csmEjector]
             result: *csmManager
           - args: [*identifiedDvtClusterGate]
@@ -4857,7 +4860,7 @@ l1:
             result: 6
           - args: [*csmManager]
             result: 12
-          - args: [*csmCircuitBreakerPauser]
+          - args: [*csmCommittee]
             result: 2
           - args: [*curatedCircuitBreakerPauser]
             result: 5
@@ -4866,7 +4869,7 @@ l1:
             result: true
           - args: [*csmManager]
             result: true
-          - args: [*csmCircuitBreakerPauser]
+          - args: [*csmCommittee]
             result: true
           - args: [*curatedCircuitBreakerPauser]
             result: true
@@ -5119,3 +5122,41 @@ l1:
         callsScript: *callsScript
         easyTrack: *easyTrack
         owner: *aragonVoting
+
+    csmCommittee:
+      name: SafeL2
+      address: *csmCommittee
+      proxyName: SafeProxy
+      implementation: *safeL2Singleton_1_5_0
+      proxyChecks: {}
+      storage:
+        - slot: "0x0000000000000000000000000000000000000000000000000000000000000000"
+          expected: *safeL2Singleton_1_5_0
+          label: singleton
+        - slot: "0x6c9a6c4a39284e37ed1cf53d337577d14212a4870fb976a4366c693b939918d5"
+          expected: "0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4"
+          label: fallbackHandler
+        - slot: "0x4a204f620c8c5ccdca3fd54d003badd85ba500436a431f0cbda4f558c93c34c8"
+          expected: *ZERO_ADDRESS
+          label: guard
+      checks:
+        VERSION: "1.5.0"
+        getThreshold: 1
+        getOwners: [
+            "0xe8E5503242896efeBE3AAC55e4Ce614b0f3aF259", # @dgusakov
+            *csmManager,
+          ]
+        approvedHashes:
+        checkNSignatures:
+        checkSignatures:
+        domainSeparator:
+        encodeTransactionData:
+        getModulesPaginated:
+          - args: ["0x0000000000000000000000000000000000000001", 10]
+            result: [[], "0x0000000000000000000000000000000000000001"]
+        getStorageAt:
+        getTransactionHash:
+        isModuleEnabled:
+        isOwner:
+        nonce:
+        signedMessages:
