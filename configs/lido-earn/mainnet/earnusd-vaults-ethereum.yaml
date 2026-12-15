@@ -2476,7 +2476,7 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        merkleRoot: *ZERO_BYTES32
+        merkleRoot: "0xe29a67e0ea69613bea0516987d9d1a6d1fa5f04b44a7f23fea2d1d7fd01a3dd9"
         vault: *earnUSDe_vault
         verifyCall:
       implementationChecks:
