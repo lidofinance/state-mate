@@ -2287,8 +2287,8 @@ l1:
         getVerificationResult:
         hashCall:
         isAllowedCall:
-        # Set on 2026-10-28 by lazyVaultAdmin tx 0x02f1eba0e92b1b8afe7ef9a8abf994d0d9a8cecd2f0432dd8431e4e4d19298a7
-        merkleRoot: "0x57db71d7bce400c6f93e1c71da453fcb3a04ca485362388c401d8db099b60b2a"
+        # Set on 2026-12-12 by lazyVaultAdmin tx 0x155f77662f638e39c616cd63824d643111dd22a5e459e2da45de1e5487be3491
+        merkleRoot: "0xa23b80feb7bdabeeced4418da7e37466901a649ebe11227d1f602299b983dddd"
         vault: *vault
         verifyCall:
       implementationChecks:
