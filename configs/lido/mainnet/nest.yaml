@@ -11,7 +11,7 @@ parameters:
   # Core
   - &lidoLocator "0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb"
   # External dependencies
-  - &curveAdmin "0xeDA0108D5bB8cdE2ba4A59E22F3Ed5d211C77187"
+  - &curveAdmin "0xeDA010c47aeF0574fe98D02B0de3648f81Daf149"
   - &curveTwocryptoFactory "0x98EE851a00abeE0d95D08cF4CA2BdCE32aeaAF7F"
   - &curveFeeReceiver "0xa2Bcd1a4Efbd04B63cd03f5aFf2561106ebCCE00"
   - &curveMathImplementation "0x1Fd8Af16DC4BEBd950521308D55d0543b6cDF4A1"

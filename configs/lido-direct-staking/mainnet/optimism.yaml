@@ -165,7 +165,7 @@ l1:
         getExpectedAuthor: *l2AutomationOwner
         isCallAllowed:
           - args: [*l2SyncTrigger, *TRIGGER_SYNC_SELECTOR]
-            result: true
+            result: false
         supportsInterface:
           - args: [*IRECEIVER_ID]
             result: true
