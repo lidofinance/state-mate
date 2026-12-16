@@ -5,7 +5,7 @@ config:
   - &minFailedMessageGas 45000 # LidoCustomReceiver.MIN_FAILED_MESSAGE_GAS (CCIPDefensiveReceiver immutable)
   - &creWorkflowName "direct-staking-sync"
   - &creDonFamily "zone-a"
-  - &WORKFLOW_ACTIVE 0 # WorkflowRegistry.WorkflowStatus.ACTIVE
+  - &WORKFLOW_PAUSED 1 # WorkflowRegistry.WorkflowStatus.PAUSED
 
 externals:
   - &l1WETH "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
