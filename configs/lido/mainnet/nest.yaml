@@ -427,7 +427,7 @@ l1:
         # Membership per https://research.lido.fi/t/proposal-to-approve-lido-dao-treasury-management-principles-and-authorize-the-formation-of-a-treasury-management-committee/4279
         getOwners:
           - "0x8ecd93982FfbB2f937ADa6c6e50d1950974081C0" # Armin
-          - "0xF3d5Fdb50154B1b3047F311485780Baa1D770492" # alex_l
+          - "0x1902C98583CE1ec467242fB013FD941C8841C390" # nikolaj.p
           - "0x8aA493BcD7f989caD67dd3CB48A4c2E6b40FeDB0" # dennis_sch
           - "0x620bD63538Bf10a87214b6187f5bc85926C2971f" # Mol_Eliza
           - "0x5da409e1cbDABeC67471dB01Ff956f804bb8879f" # pipistrella
