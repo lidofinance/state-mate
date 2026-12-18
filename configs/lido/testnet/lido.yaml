@@ -5141,10 +5141,13 @@ l1:
           label: guard
       checks:
         VERSION: "1.5.0"
-        getThreshold: 1
+        getThreshold: 3
         getOwners: [
+            "0xe4576A685Ca3Fa34BB4E1303e28Fea8e1D28803D",
+            "0x601104EEB0aBd9155E345d71e3f3BA8f9F96d5a3",
+            "0x6f699b59Fc52FB06786709e66dC0177b9A1323f1",
+            "0x401B64d04e2B716138dFFA272A144EEB3f98782F",
             "0xe8E5503242896efeBE3AAC55e4Ce614b0f3aF259", # @dgusakov
-            *csmManager,
           ]
         approvedHashes:
         checkNSignatures:
