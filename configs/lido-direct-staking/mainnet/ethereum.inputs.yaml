@@ -5,7 +5,7 @@ config:
   - &minFailedMessageGas 45000 # LidoCustomReceiver.MIN_FAILED_MESSAGE_GAS (CCIPDefensiveReceiver immutable)
   - &creWorkflowName "direct-staking-sync"
   - &creDonFamily "zone-a"
-  - &WORKFLOW_PAUSED 1 # WorkflowRegistry.WorkflowStatus.PAUSED
+  - &WORKFLOW_ACTIVE 0 # WorkflowRegistry.WorkflowStatus.ACTIVE
 
 externals:
   - &l1WETH "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
@@ -37,5 +37,5 @@ externals:
   - &lineaCcipChainSelector "4627098889531055414" # https://docs.chain.link/ccip/directory/mainnet/chain/ethereum-mainnet-linea-1
   # The single CRE workflow driving all four lanes; its owner is the only report author the
   # lane receivers accept
-  - &creWorkflowId "0x00baf350f6796ceb9860deb4eaf85e61efd3ab41b7f3fd5c9c9aca0fe2d4e242"
+  - &creWorkflowId "0x00a4ccc22e7abf16c44ba5f5f8210b0fb41cddbed529c08071ec5169e7390670"
   - &l1ChainId 1
