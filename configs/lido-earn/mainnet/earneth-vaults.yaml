@@ -292,8 +292,10 @@ l1:
             result: *redirectingDepositHook
           - args: [*syncDepositQueueDVstETH]
             result: *redirectingDepositHook
-          # Redeem queue → basicRedeemHook
+          # Redeem queues → basicRedeemHook
           - args: [*redeemQueueWstETH]
+            result: *basicRedeemHook
+          - args: [*syncRedeemQueueWstETH]
             result: *basicRedeemHook
         getQueueCount: 12
         getLiquidAssets:
