@@ -9,6 +9,7 @@ parameters:
   - &csmCommittee "0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f"
   - &curatedModuleCommittee "0x2570e0b22AD904501dfB0d49575991ACB801dD91"
   - &lidoLendCommittee "0x4f29aA4c299e17176b48c41D67ee97aE673d29bC"
+  - &rewardsShareCommittee "0xe2A682A9722354D825d1BbDF372cC86B2ea82c8C"
   # https://research.lido.fi/t/community-staking-module/5917/231
   - &MAX_PRIORITY_EXIT_SHARE_THRESHOLD_DECREASE 60
   - &MAX_PRIORITY_EXIT_SHARE_THRESHOLD_INCREASE 60
@@ -20,6 +21,9 @@ misc:
   - &locator "0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb"
   - &evmScriptExecutor "0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977"
   - &aragonAgent "0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
+  - &aragonVoting "0x2e59A20f205bB85a89C53f1936454680651E618e"
+  - &wstETH "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+  - &wrapgateRewardsShareRecipient "0xCE32D238876f1Dfb9f196e4D47Cfa9fF3a29F337"
   - &allowedRecipientsBuilderSingleToken "0x958e0D946D014F377421a53AB5f9180d4485e63B"
   - &withdrawalRequestPredeployAddress "0x00000961Ef480Eb55e80D19ad83579A64c007002"
   - &ZERO_BYTES32 "0x0000000000000000000000000000000000000000000000000000000000000000"
@@ -96,6 +100,8 @@ roles:
   - &ADD_RECIPIENT_TO_ALLOWED_LIST_ROLE "0xec20c52871c824e5437859e75ac830e83aaaaeb7b0ffd850de830ddd3e385276"
   - &REMOVE_RECIPIENT_FROM_ALLOWED_LIST_ROLE "0x491d7752c25cfca0f73715cde1130022a9b815373f91a996bbb1ba8943efc99b"
   - &SET_PARAMETERS_ROLE "0x260b83d52a26066d8e9db550fa70395df5f3f064b50ff9d8a94267d9f1fe1967"
+  # keccak256("RECOVER_ASSETS_ROLE")
+  - &RECOVER_ASSETS_ROLE "0xd4cb61a4abf3863039a5ac7249ae631a208955810a7363aa807745d38321ce81"
 
 deployed:
   l1:
@@ -136,6 +142,8 @@ deployed:
     - &lidoLendMarketManagerActions "0x9D75EaE321976e85e472847AFD21246F1f87dC43"
     - &lidoLendRiskStewardActions "0x7276CE5f92911216d41C7b0A9C3575DE873763E9"
     - &lidoLendApplyIrmConfig "0x5795E73C0c2007ceD7D65cE4FC21c0C09F14C668"
+    - &wrapgateFactoryRewardsShare "0xDDBA0243f1e46283A67EAAa50f08672e739D363B"
+    - &wrapgateRewardsShare "0x8Afc7b4611a1b50055c7FBaAEd6336655618DDe9"
 
 l1:
   rpcUrl: ETH_RPC_URL
@@ -797,3 +805,63 @@ l1:
         irmRouter: *lidoLendIrmRouter
         lidoLend: *lidoLend
         trustedCaller: *lidoLendCommittee
+    WrapgateFactoryRewardsShare:
+      name: WrapgateFactory
+      address: *wrapgateFactoryRewardsShare
+      checks:
+        WSTETH: *wstETH
+        ADMIN: *aragonVoting
+        TRUSTED_CALLER: *rewardsShareCommittee
+        TREASURY: *aragonAgent
+        DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
+        RECOVER_ASSETS_ROLE: *RECOVER_ASSETS_ROLE
+        getRoleAdmin:
+          - args: [*ZERO_BYTES32]
+            result: *ZERO_BYTES32
+          - args: [*RECOVER_ASSETS_ROLE]
+            result: *ZERO_BYTES32
+        getRoleMembers:
+          - args: [*ZERO_BYTES32]
+            result: [*aragonVoting]
+          - args: [*RECOVER_ASSETS_ROLE]
+            result: [*aragonVoting]
+        # On the factory Voting holds the role alone, the trusted caller holds it on Wrapgates only.
+        hasRole:
+          - args: [*RECOVER_ASSETS_ROLE, *rewardsShareCommittee]
+            result: false
+        getRoleMember: null # covered by ozAcl
+        getRoleMemberCount: null # covered by ozAcl
+        supportsInterface: null
+        computeAddress:
+          - args: [*wrapgateRewardsShareRecipient]
+            result: *wrapgateRewardsShare
+      ozAcl:
+        *ZERO_BYTES32 : [*aragonVoting]
+        *RECOVER_ASSETS_ROLE : [*aragonVoting]
+    WrapgateRewardsShare:
+      name: Wrapgate
+      address: *wrapgateRewardsShare
+      checks:
+        STETH: *lido
+        WSTETH: *wstETH
+        RECIPIENT: *wrapgateRewardsShareRecipient
+        TREASURY: *aragonAgent
+        DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
+        RECOVER_ASSETS_ROLE: *RECOVER_ASSETS_ROLE
+        getRoleAdmin:
+          - args: [*ZERO_BYTES32]
+            result: *ZERO_BYTES32
+          - args: [*RECOVER_ASSETS_ROLE]
+            result: *ZERO_BYTES32
+        getRoleMembers:
+          - args: [*ZERO_BYTES32]
+            result: [*aragonVoting]
+          - args: [*RECOVER_ASSETS_ROLE]
+            result: [*aragonVoting, *rewardsShareCommittee]
+        hasRole: null # covered by ozAcl
+        getRoleMember: null # covered by ozAcl
+        getRoleMemberCount: null # covered by ozAcl
+        supportsInterface: null
+      ozAcl:
+        *ZERO_BYTES32 : [*aragonVoting]
+        *RECOVER_ASSETS_ROLE : [*aragonVoting, *rewardsShareCommittee]
