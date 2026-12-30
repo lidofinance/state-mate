@@ -1651,7 +1651,7 @@ l1:
         REWIND_TOP_UP_QUEUE_ROLE: *SM_REWIND_TOP_UP_QUEUE_ROLE
         VERIFIER_ROLE: *SM_VERIFIER_ROLE
         PAUSE_INFINITELY: *MAX_UINT256
-        isPaused: true # paused by the CSM committee through CircuitBreaker on 2026-12-30
+        isPaused: true # paused indefinitely by the vote
         ACCOUNTING: *csAccounting
         EXIT_PENALTIES: *csExitPenalties
         FEE_DISTRIBUTOR: *csFeeDistributor
@@ -1673,7 +1673,7 @@ l1:
         getNodeOperatorTotalDepositedKeys: null
         getNodeOperatorsCount: null
         getNonce: null
-        getResumeSinceTimestamp: 1800447371 # 2027-01-20 12:16:11 UTC
+        getResumeSinceTimestamp: *MAX_UINT256
         getRoleAdmin:
           - result: *DEFAULT_ADMIN_ROLE
             args: [*DEFAULT_ADMIN_ROLE]
@@ -2577,8 +2577,8 @@ l1:
         getInitializedVersion: 3
         getType: *CSM_TYPE
         getTopUpQueue: [true, 255, null, null]
-        getResumeSinceTimestamp: 1800447371 # 2027-01-20 12:16:11 UTC
-        isPaused: true # paused by the CSM committee through CircuitBreaker on 2026-12-30
+        getResumeSinceTimestamp: *MAX_UINT256
+        isPaused: true # paused indefinitely by the vote
         depositQueueItem: null
         depositQueuePointers: null
         exitDeadlineThreshold: null
