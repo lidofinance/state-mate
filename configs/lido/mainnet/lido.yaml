@@ -280,7 +280,7 @@ misc:
   - &DEFAULT_TIER_ID 0
   - &DEFAULT_TIER_OPERATOR "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
   - &DEFAULT_TIER_RR 5000
-  - &DEFAULT_TIER_SHARE_LIMIT 0
+  - &DEFAULT_TIER_SHARE_LIMIT "4071000000000000000000"
   - &DEFAULT_TIER_SHARE_FRT 4975
   - &DEFAULT_TIER_INFRA_FEE 100
   - &DEFAULT_TIER_LIQUIDITY_FEE 650
@@ -734,9 +734,13 @@ roles:
   # cast keccak "CONSOLIDATION_LIMIT_MANAGER_ROLE"
   - &CONSOLIDATION_LIMIT_MANAGER_ROLE "0xdbb5111d094e152845d34c82ce4ddf8744673a69ae1b7abdd96e06aa518eb1b2"
   # PQ registration (LIP-46), core PR #2078. Pause and resume roles are OZ_PAUSE_ROLE and OZ_RESUME_ROLE.
+  # cast keccak "ADD_PQ_REGISTRATION_REQUEST_ROLE"
   - &ADD_PQ_REGISTRATION_REQUEST_ROLE "0x871e7ab8fb222cccceb059b08a05bc891ff6b48b1fba4c5477b2762c47f3db8f"
+  # cast keccak "ADD_PQ_CONSOLIDATION_REQUEST_ROLE"
   - &ADD_PQ_CONSOLIDATION_REQUEST_ROLE "0x8dfb13c2cb31b5970c95a7879628f4e8f98208d95171647d4328a836a549c232"
+  # cast keccak "SHUTDOWN_ROLE"
   - &SHUTDOWN_ROLE "0x81a8c79f22799d8cfad511b66564a52728050fafa39048a156bbcffbfa906ff1"
+  # cast keccak "REGISTER_PQ_CONSOLIDATION_ROLE"
   - &REGISTER_PQ_CONSOLIDATION_ROLE "0xf0ad60419eb4cd812cb8949a93b87368e657134761b910adbbcf2aac63a228d6"
 
   # TopUpGateway
@@ -3049,7 +3053,13 @@ l1:
         WITHDRAWAL_CREDENTIALS: *LIDO_WITHDRAWAL_CREDENTIALS_TYPE_02
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -5087,20 +5097,18 @@ l1:
         pendingRequests: null
         pendingRequestsCount: null
         supportsInterface: null
-        tier: null
-        # TODO: handle case when one of the values is dynamic (third one in this case)
-        # - args: [*DEFAULT_TIER_ID]
-        #   result:
-        #     [
-        #       *DEFAULT_TIER_OPERATOR,
-        #       *DEFAULT_TIER_SHARE_LIMIT,
-        #       0,
-        #       *DEFAULT_TIER_RR,
-        #       *DEFAULT_TIER_SHARE_FRT,
-        #       *DEFAULT_TIER_INFRA_FEE,
-        #       *DEFAULT_TIER_LIQUIDITY_FEE,
-        #       *DEFAULT_TIER_RESERVATION_FEE,
-        #     ]
+        tier:
+          - args: [*DEFAULT_TIER_ID]
+            result: [
+                *DEFAULT_TIER_OPERATOR,
+                *DEFAULT_TIER_SHARE_LIMIT,
+                null, # liabilityShares, dynamic
+                *DEFAULT_TIER_RR,
+                *DEFAULT_TIER_SHARE_FRT,
+                *DEFAULT_TIER_INFRA_FEE,
+                *DEFAULT_TIER_LIQUIDITY_FEE,
+                *DEFAULT_TIER_RESERVATION_FEE,
+              ]
         vaultInfo: null
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
@@ -7120,7 +7128,19 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SHUTDOWN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_REGISTRATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_CONSOLIDATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7149,7 +7169,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7174,7 +7200,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7199,7 +7231,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7223,7 +7261,15 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*REGISTER_PQ_CONSOLIDATION_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
