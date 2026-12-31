@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/main-schema.json
-# Expected state before the mainnet Gloas and PQ registration vote, lidofinance/depot PR #75.
+# Expected state after Voting and DG execution of lidofinance/scripts PR #699.
 ---
 deployed:
   l1:
