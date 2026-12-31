@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/main-schema.json
-# Expected state after Voting and DG execution of lidofinance/depot PR #75.
+# Expected state after Voting and DG execution of lidofinance/depot PRs #75 and #76.
 ---
 deployed:
   l1:
@@ -265,7 +265,8 @@ misc:
   - &LIDO_SYMBOL "stETH"
   - &WSTETH_NAME "Wrapped liquid staked Ether 2.0"
   - &WSTETH_SYMBOL "wstETH"
-  - &LIDO_MAX_EXTERNAL_RATIO_BP 3000 # WARN: 30% cap, !!! important !!!
+  # https://research.lido.fi/t/wind-down-stvaults/12360
+  - &LIDO_MAX_EXTERNAL_RATIO_BP 0 # stVaults sunset: no new external shares
   - &TOTAL_BASIS_POINTS 10000
   - &FEE_PRECISION_POINTS 100000000000000000000
   - &MAX_BATCHES_LENGTH 36
@@ -280,7 +281,8 @@ misc:
   - &DEFAULT_TIER_ID 0
   - &DEFAULT_TIER_OPERATOR "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
   - &DEFAULT_TIER_RR 5000
-  - &DEFAULT_TIER_SHARE_LIMIT "4071000000000000000000"
+  # https://research.lido.fi/t/wind-down-stvaults/12360
+  - &DEFAULT_TIER_SHARE_LIMIT "79228162514264337593543950335" # type(uint96).max, blocks new vault connections
   - &DEFAULT_TIER_SHARE_FRT 4975
   - &DEFAULT_TIER_INFRA_FEE 100
   - &DEFAULT_TIER_LIQUIDITY_FEE 650
@@ -4927,9 +4929,9 @@ l1:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
         *OZ_PAUSE_ROLE : [*circuitBreaker, *resealManager]
         *OZ_RESUME_ROLE : [*resealManager]
-        *VAULT_MASTER_ROLE : []
+        *VAULT_MASTER_ROLE : [*stVaultsCommittee]
         *BAD_DEBT_MASTER_ROLE : [*vaultsAdapter]
-        *REDEMPTION_MASTER_ROLE : []
+        *REDEMPTION_MASTER_ROLE : [*vaultsAdapter]
         *VALIDATOR_EXIT_ROLE : [*vaultsAdapter]
       implementationChecks:
         CONNECT_DEPOSIT: *ONE_ETH_WEI
@@ -5006,8 +5008,8 @@ l1:
         PAUSE_INFINITELY: *MAX_UINT256
         PAUSE_ROLE: *OZ_PAUSE_ROLE
         RESUME_ROLE: *OZ_RESUME_ROLE
-        getResumeSinceTimestamp: 1769692907 # resumed by Phase 3 vote
-        isPaused: false
+        getResumeSinceTimestamp: *MAX_UINT256
+        isPaused: true # paused indefinitely by the vote
         claimableRefund: null
         getRoleAdmin: null
         getRoleMember: null
