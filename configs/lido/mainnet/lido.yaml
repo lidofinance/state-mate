@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/main-schema.json
-# Expected state after Voting and DG execution of lidofinance/scripts PR #699.
+# Expected state before the mainnet Gloas and PQ registration vote, lidofinance/depot PR #75.
 ---
 deployed:
   l1:
@@ -171,6 +171,7 @@ deployed:
     - &curatedGateFactory "0xDdE99d63b352A665d04339D4792E6852Ce89d1B7"
 
     # --- Easy Track ---
+    - &mevBoostRelayAllowedList "0xF95f069F9AD107938F6ba802a3da87892298610E"
     - &easyTrack "0xF0211b7660680B49De1A7E9f25C65660F0a13Fea"
     - &evmScriptExecutor "0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977"
     - &callsScript "0x5cEb19e1890f677c3676d5ecDF7c501eBA01A054"
@@ -300,7 +301,7 @@ misc:
   - &DEFAULT_TIER_ID 0
   - &DEFAULT_TIER_OPERATOR "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
   - &DEFAULT_TIER_RR 5000
-  - &DEFAULT_TIER_SHARE_LIMIT 0
+  - &DEFAULT_TIER_SHARE_LIMIT "4071000000000000000000"
   - &DEFAULT_TIER_SHARE_FRT 4975
   - &DEFAULT_TIER_INFRA_FEE 100
   - &DEFAULT_TIER_LIQUIDITY_FEE 650
@@ -756,9 +757,13 @@ roles:
   # cast keccak "CONSOLIDATION_LIMIT_MANAGER_ROLE"
   - &CONSOLIDATION_LIMIT_MANAGER_ROLE "0xdbb5111d094e152845d34c82ce4ddf8744673a69ae1b7abdd96e06aa518eb1b2"
   # PQ registration (LIP-46), core PR #2078. Pause and resume roles are OZ_PAUSE_ROLE and OZ_RESUME_ROLE.
+  # cast keccak "ADD_PQ_REGISTRATION_REQUEST_ROLE"
   - &ADD_PQ_REGISTRATION_REQUEST_ROLE "0x871e7ab8fb222cccceb059b08a05bc891ff6b48b1fba4c5477b2762c47f3db8f"
+  # cast keccak "ADD_PQ_CONSOLIDATION_REQUEST_ROLE"
   - &ADD_PQ_CONSOLIDATION_REQUEST_ROLE "0x8dfb13c2cb31b5970c95a7879628f4e8f98208d95171647d4328a836a549c232"
+  # cast keccak "SHUTDOWN_ROLE"
   - &SHUTDOWN_ROLE "0x81a8c79f22799d8cfad511b66564a52728050fafa39048a156bbcffbfa906ff1"
+  # cast keccak "REGISTER_PQ_CONSOLIDATION_ROLE"
   - &REGISTER_PQ_CONSOLIDATION_ROLE "0xf0ad60419eb4cd812cb8949a93b87368e657134761b910adbbcf2aac63a228d6"
 
   # TopUpGateway
@@ -5095,20 +5100,18 @@ l1:
         pendingRequests: null
         pendingRequestsCount: null
         supportsInterface: null
-        tier: null
-        # TODO: handle case when one of the values is dynamic (third one in this case)
-        # - args: [*DEFAULT_TIER_ID]
-        #   result:
-        #     [
-        #       *DEFAULT_TIER_OPERATOR,
-        #       *DEFAULT_TIER_SHARE_LIMIT,
-        #       0,
-        #       *DEFAULT_TIER_RR,
-        #       *DEFAULT_TIER_SHARE_FRT,
-        #       *DEFAULT_TIER_INFRA_FEE,
-        #       *DEFAULT_TIER_LIQUIDITY_FEE,
-        #       *DEFAULT_TIER_RESERVATION_FEE,
-        #     ]
+        tier:
+          - args: [*DEFAULT_TIER_ID]
+            result: [
+                *DEFAULT_TIER_OPERATOR,
+                *DEFAULT_TIER_SHARE_LIMIT,
+                null, # liabilityShares, dynamic
+                *DEFAULT_TIER_RR,
+                *DEFAULT_TIER_SHARE_FRT,
+                *DEFAULT_TIER_INFRA_FEE,
+                *DEFAULT_TIER_LIQUIDITY_FEE,
+                *DEFAULT_TIER_RESERVATION_FEE,
+              ]
         vaultInfo: null
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
@@ -6437,7 +6440,6 @@ l1:
           - args: [*gloasCuratedVerifier]
             result: *ZERO_ADDRESS
           # PQ contracts have no CircuitBreaker pauser, before and after the vote: only the CMC pauses and resumes them.
-          # Outdated: depot items 1.50-1.54 still register them with circuitBreakerCommittee.
           - args: [*pqRequestGateway]
             result: *ZERO_ADDRESS
           - args: [*pqRegistrationAdapterCSM]
@@ -6680,6 +6682,17 @@ l1:
         motions: null
         objections: null
         supportsInterface: null
+
+    mevBoostRelayAllowedList:
+      name: Vyper_contract # as verified on Etherscan
+      address: *mevBoostRelayAllowedList
+      checks:
+        get_allowed_list_version: null
+        get_manager: *evmScriptExecutor # Easy Track, dismissed by the vote
+        get_owner: *aragonAgent
+        get_relay_by_uri: null
+        get_relays: null
+        get_relays_amount: null
 
     vaultsAdapter:
       name: VaultsAdapter
@@ -7403,7 +7416,13 @@ l1:
         WITHDRAWAL_CREDENTIALS: *LIDO_WITHDRAWAL_CREDENTIALS_TYPE_02
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7493,7 +7512,19 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SHUTDOWN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_REGISTRATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_CONSOLIDATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7522,7 +7553,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7547,7 +7584,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7572,7 +7615,13 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
@@ -7596,7 +7645,15 @@ l1:
         DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
         getResumeSinceTimestamp: 0
         isPaused: false
-        getRoleAdmin: null
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*REGISTER_PQ_CONSOLIDATION_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
         getRoleMember: null
         getRoleMemberCount: null
         getRoleMembers: null
