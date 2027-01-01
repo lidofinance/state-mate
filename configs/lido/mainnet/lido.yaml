@@ -1106,7 +1106,7 @@ l1:
           - args: [2]
             result: [2, *simpleDvt, 800, 200, 430, 0, "SimpleDVT", null, null, null, 478, 150, 25, 1, null]
           - args: [3]
-            result: [3, *csModule, 600, 400, 900, 0, "Community Staking", null, null, null, 1080, 30, 25, 1, null]
+            result: [3, *csModule, 600, 400, 850, 0, "Community Staking", null, null, null, 1020, 30, 25, 1, null]
           - args: [4]
             result:
               [4, *curatedModule, 400, 600, 10000, 0, "curated-onchain-v2", null, null, null, 10000, 100, 75, 2, null]
