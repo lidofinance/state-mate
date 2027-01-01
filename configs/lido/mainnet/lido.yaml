@@ -171,6 +171,7 @@ deployed:
     - &curatedGateFactory "0xDdE99d63b352A665d04339D4792E6852Ce89d1B7"
 
     # --- Easy Track ---
+    - &mevBoostRelayAllowedList "0xF95f069F9AD107938F6ba802a3da87892298610E"
     - &easyTrack "0xF0211b7660680B49De1A7E9f25C65660F0a13Fea"
     - &evmScriptExecutor "0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977"
     - &callsScript "0x5cEb19e1890f677c3676d5ecDF7c501eBA01A054"
@@ -182,6 +183,25 @@ deployed:
     - &csmCommittee "0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f"
     - &stVaultsCommittee "0x18A1065c81b0Cc356F1b1C843ddd5E14e4AefffF"
     - &curatedModuleCommittee "0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+
+    # --- Gloas candidates (LIP-43): deployed, not in use until the DG proposal is executed ---
+    - &gloasLidoLocatorImpl "0x9bDF9DaDcB30F603a7AAbc9Da94B00E1274c69D1"
+    - &gloasPredepositGuaranteeImpl "0x8F35bE9658D4c1cfa3DcA3FE5A1A4531E82d2bb7"
+    - &gloasTopUpGatewayImpl "0xD306d1139ADd7f695C78472b9a6cefd9C09E6840"
+    - &gloasConsolidationBusImpl "0xC614398F65F5e6cB6f2751DEf9070Fc3fda2227F"
+    - &gloasConsolidationGateway "0xD6f4F8877d5166f8E41213D9Bc4fA9de45e3c5ba"
+    - &gloasValidatorExitDelayVerifier "0xAd928b8753B35357907C092f21d27aCC0709045E"
+    - &gloasCsVerifier "0x8F54FaEEc3801c20Dc04ab8380E9dfd01f68c96F"
+    - &gloasCsm0x02Verifier "0x2C76710BF900286623e4FcA9eAE6cA585Bd4CF54"
+    - &gloasCuratedVerifier "0x3eBBbab64306dea773d430A2934edeb1B353b203"
+
+    # --- PQ registration (LIP-46): deployed by core `0400-deploy-pq-registration` ---
+    - &pqWithdrawalVaultImpl "0x0FdaA49fa1EE9718B37f0573BA37c90B0b2bEE2f"
+    - &pqRequestGateway "0x27e10d20847755C5e36f3f61bA49eb60614091E1"
+    - &pqRegistrationAdapterCSM "0xa1694871bD8A3CbA418f49BB87E3036612d25790"
+    - &pqRegistrationAdapterCSM0x02 "0x9487e67f33F72B153A8b0093D85C0B34b04d4804"
+    - &pqRegistrationAdapterCM "0xdDECFD30E40D44Eceb2F12049a0d9B724B541F0A"
+    - &pqConsolidationAdapter "0x9440c96AB3336E1eFff876E91a875065501C2F40"
 
 deployed-aux:
   # Former DSM; used only to assert that its unvetting role was revoked.
@@ -208,6 +228,7 @@ misc:
   # --- Lido versioning and credentials ---
   - &LIDO_VERSION 4
   - &LIDO_WITHDRAWAL_CREDENTIALS "0x010000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f"
+  - &LIDO_WITHDRAWAL_CREDENTIALS_TYPE_02 "0x020000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f"
 
   # --- AO (Accounting Oracle) Versions ---
   - &AO_CONSENSUS_VERSION 6
@@ -222,6 +243,23 @@ misc:
   - &GI_FIRST_HISTORICAL_SUMMARY_ELECTRA "0x000000000000000000000000000000000000000000000000000000b600000018"
   - &GI_STATE_ROOT_ELECTRA "0x0000000000000000000000000000000000000000000000000000000000000b03"
   - &GI_FIRST_BALANCES_NODE_ELECTRA "0x0000000000000000000000000000000000000000000000000026000000000028"
+
+  # --- Gloas fork slot and generalized indices ---
+  # GLOAS_FORK_EPOCH 505600 * 32, https://github.com/eth-clients/mainnet/blob/main/metadata/config.yaml
+  - &GLOAS_SLOT 16179200
+  - &GI_VALIDATORS 0x166
+  - &GI_VALIDATORS_PRE_GLOAS 0x4b
+  - &GI_BALANCES 0x167
+  - &GI_BALANCES_PRE_GLOAS 0x4c
+  - &GI_BLOCK_ROOTS 0x160
+  - &GI_BLOCK_ROOTS_PRE_GLOAS 0x45
+  - &GI_BLOCK_ROOT_IN_SUMMARY 0x2
+  - &GI_HISTORICAL_SUMMARIES 0xb86
+  - &GI_HISTORICAL_SUMMARIES_PRE_GLOAS 0x5b
+  - &GI_WITHDRAWALS 0xb97
+  - &GI_WITHDRAWALS_PRE_GLOAS 0xb0e
+  - &GI_PUBKEY_WC_PARENT 0x4
+  - &GI_STATE_ROOT 0xb
 
   # --- Addresses / Zero values ---
   - &ZERO_ADDRESS "0x0000000000000000000000000000000000000000"
@@ -263,7 +301,7 @@ misc:
   - &DEFAULT_TIER_ID 0
   - &DEFAULT_TIER_OPERATOR "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
   - &DEFAULT_TIER_RR 5000
-  - &DEFAULT_TIER_SHARE_LIMIT 0
+  - &DEFAULT_TIER_SHARE_LIMIT "4071000000000000000000"
   - &DEFAULT_TIER_SHARE_FRT 4975
   - &DEFAULT_TIER_INFRA_FEE 100
   - &DEFAULT_TIER_LIQUIDITY_FEE 650
@@ -477,7 +515,7 @@ misc:
   - &MAX_POSITIVE_TOKEN_REBASE 750000
   - &MAX_CL_BALANCE_DECREASE_BP 360
   - &CL_BALANCE_ORACLES_ERROR_UPPER_BP_LIMIT 50
-  - &CONSOLIDATION_ETH_AMOUNT_PER_DAY_LIMIT 93375
+  - &CONSOLIDATION_ETH_AMOUNT_PER_DAY_LIMIT 148275 # raised by vote 208 (DG proposal 17)
   - &EXITED_VALIDATOR_ETH_AMOUNT_LIMIT 32
   - &EXTERNAL_PENDING_BALANCE_CAP_ETH 300
 
@@ -716,6 +754,17 @@ roles:
   - &ADD_CONSOLIDATION_REQUEST_ROLE "0x2893ea78cf4b35bcb6ca1f49c79c387fe7f3d8fd18fe56f2424c792c6a8207d2"
   # cast keccak "EXIT_LIMIT_MANAGER_ROLE"
   - &EXIT_LIMIT_MANAGER_ROLE "0xd452c9ff45a69fd8e9f95392cb8951f7a5b2599cd40b9704b6a786ab77072d33"
+  # cast keccak "CONSOLIDATION_LIMIT_MANAGER_ROLE"
+  - &CONSOLIDATION_LIMIT_MANAGER_ROLE "0xdbb5111d094e152845d34c82ce4ddf8744673a69ae1b7abdd96e06aa518eb1b2"
+  # PQ registration (LIP-46), core PR #2078. Pause and resume roles are OZ_PAUSE_ROLE and OZ_RESUME_ROLE.
+  # cast keccak "ADD_PQ_REGISTRATION_REQUEST_ROLE"
+  - &ADD_PQ_REGISTRATION_REQUEST_ROLE "0x871e7ab8fb222cccceb059b08a05bc891ff6b48b1fba4c5477b2762c47f3db8f"
+  # cast keccak "ADD_PQ_CONSOLIDATION_REQUEST_ROLE"
+  - &ADD_PQ_CONSOLIDATION_REQUEST_ROLE "0x8dfb13c2cb31b5970c95a7879628f4e8f98208d95171647d4328a836a549c232"
+  # cast keccak "SHUTDOWN_ROLE"
+  - &SHUTDOWN_ROLE "0x81a8c79f22799d8cfad511b66564a52728050fafa39048a156bbcffbfa906ff1"
+  # cast keccak "REGISTER_PQ_CONSOLIDATION_ROLE"
+  - &REGISTER_PQ_CONSOLIDATION_ROLE "0xf0ad60419eb4cd812cb8949a93b87368e657134761b910adbbcf2aac63a228d6"
 
   # TopUpGateway
   # cast keccak "MANAGE_LIMITS_ROLE"
@@ -1078,7 +1127,7 @@ l1:
           - args: [2]
             result: [2, *simpleDvt, 800, 200, 430, 0, "SimpleDVT", null, null, null, 478, 150, 25, 1, null]
           - args: [3]
-            result: [3, *csModule, 600, 400, 900, 0, "Community Staking", null, null, null, 1080, 30, 25, 1, null]
+            result: [3, *csModule, 600, 400, 850, 0, "Community Staking", null, null, null, 1020, 30, 25, 1, null]
           - args: [4]
             result:
               [4, *curatedModule, 400, 600, 10000, 0, "curated-onchain-v2", null, null, null, 10000, 100, 75, 2, null]
@@ -1393,14 +1442,12 @@ l1:
         MAX_OBSERVERS_COUNT: 32
         REQUIRED_INTERFACE_NO_ARGS: *ITokenRatePusher
         REQUIRED_INTERFACE_WITH_ARGS: *ITokenRatePusherWithArgs
-        observersLength: 2
+        observersLength: 1
         # [addr, kind], kind: 0 = ITokenRatePusher, 1 = ITokenRatePusherWithArgs
         observers:
           - args: [0]
-            result: [*l1OpStackTokenRatePusher, 0]
-          - args: [1]
             result: [*stakingRevenueSource, 1]
-          - args: [2]
+          - args: [1]
             mustRevert: true
 
     burner:
@@ -1625,7 +1672,7 @@ l1:
         REWIND_TOP_UP_QUEUE_ROLE: *SM_REWIND_TOP_UP_QUEUE_ROLE
         VERIFIER_ROLE: *SM_VERIFIER_ROLE
         PAUSE_INFINITELY: *MAX_UINT256
-        isPaused: false
+        isPaused: true # paused by the CSM committee through CircuitBreaker on 2026-12-30
         ACCOUNTING: *csAccounting
         EXIT_PENALTIES: *csExitPenalties
         FEE_DISTRIBUTOR: *csFeeDistributor
@@ -1647,7 +1694,7 @@ l1:
         getNodeOperatorTotalDepositedKeys: null
         getNodeOperatorsCount: null
         getNonce: null
-        getResumeSinceTimestamp: null
+        getResumeSinceTimestamp: 1800447371 # 2027-01-20 12:16:11 UTC
         getRoleAdmin:
           - result: *DEFAULT_ADMIN_ROLE
             args: [*DEFAULT_ADMIN_ROLE]
@@ -2548,8 +2595,8 @@ l1:
         getInitializedVersion: 3
         getType: *CSM_TYPE
         getTopUpQueue: [true, 32, null, null]
-        getResumeSinceTimestamp: null
-        isPaused: false
+        getResumeSinceTimestamp: 1800447371 # 2027-01-20 12:16:11 UTC
+        isPaused: true # paused by the CSM committee through CircuitBreaker on 2026-12-30
         depositQueueItem: null
         depositQueuePointers: null
         exitDeadlineThreshold: null
@@ -5053,20 +5100,18 @@ l1:
         pendingRequests: null
         pendingRequestsCount: null
         supportsInterface: null
-        tier: null
-        # TODO: handle case when one of the values is dynamic (third one in this case)
-        # - args: [*DEFAULT_TIER_ID]
-        #   result:
-        #     [
-        #       *DEFAULT_TIER_OPERATOR,
-        #       *DEFAULT_TIER_SHARE_LIMIT,
-        #       0,
-        #       *DEFAULT_TIER_RR,
-        #       *DEFAULT_TIER_SHARE_FRT,
-        #       *DEFAULT_TIER_INFRA_FEE,
-        #       *DEFAULT_TIER_LIQUIDITY_FEE,
-        #       *DEFAULT_TIER_RESERVATION_FEE,
-        #     ]
+        tier:
+          - args: [*DEFAULT_TIER_ID]
+            result: [
+                *DEFAULT_TIER_OPERATOR,
+                *DEFAULT_TIER_SHARE_LIMIT,
+                null, # liabilityShares, dynamic
+                *DEFAULT_TIER_RR,
+                *DEFAULT_TIER_SHARE_FRT,
+                *DEFAULT_TIER_INFRA_FEE,
+                *DEFAULT_TIER_LIQUIDITY_FEE,
+                *DEFAULT_TIER_RESERVATION_FEE,
+              ]
         vaultInfo: null
       ozAcl:
         *DEFAULT_ADMIN_ROLE : [*aragonAgent]
@@ -6319,7 +6364,7 @@ l1:
           - *triggerableWithdrawalsGateway
           - *vaultHub
           - *predepositGuarantee
-          - *csModule
+          - *curatedVerifier
           - *csAccounting
           - *csFeeOracle
           - *topUpGateway
@@ -6333,11 +6378,9 @@ l1:
           - *curatedFeeOracle
           - *csm0x02Ejector
           - *curatedEjector
-          - *csm0x02Module
+          - *csm0x02Verifier
           - *csm0x02Accounting
           - *csm0x02FeeOracle
-          - *csm0x02Verifier
-          - *curatedVerifier
         getPauser:
           - args: [*withdrawalQueueERC721]
             result: *circuitBreakerCommittee
@@ -6354,7 +6397,7 @@ l1:
           - args: [*consolidationGateway]
             result: *circuitBreakerCommittee
           - args: [*csModule]
-            result: *csmCommittee
+            result: *ZERO_ADDRESS # one-time pause used on 2026-12-30
           - args: [*csAccounting]
             result: *csmCommittee
           - args: [*csFeeOracle]
@@ -6378,7 +6421,7 @@ l1:
           - args: [*curatedVerifier]
             result: *curatedModuleCommittee
           - args: [*csm0x02Module]
-            result: *csmCommittee
+            result: *ZERO_ADDRESS # one-time pause used on 2026-12-30
           - args: [*csm0x02Accounting]
             result: *csmCommittee
           - args: [*csm0x02FeeOracle]
@@ -6387,11 +6430,31 @@ l1:
             result: *csmCommittee
           - args: [*csm0x02Ejector]
             result: *csmCommittee
+          # Gloas candidates get a pauser only when the DG proposal is executed
+          - args: [*gloasConsolidationGateway]
+            result: *ZERO_ADDRESS
+          - args: [*gloasCsVerifier]
+            result: *ZERO_ADDRESS
+          - args: [*gloasCsm0x02Verifier]
+            result: *ZERO_ADDRESS
+          - args: [*gloasCuratedVerifier]
+            result: *ZERO_ADDRESS
+          # PQ contracts have no CircuitBreaker pauser, before and after the vote: only the CMC pauses and resumes them.
+          - args: [*pqRequestGateway]
+            result: *ZERO_ADDRESS
+          - args: [*pqRegistrationAdapterCSM]
+            result: *ZERO_ADDRESS
+          - args: [*pqRegistrationAdapterCSM0x02]
+            result: *ZERO_ADDRESS
+          - args: [*pqRegistrationAdapterCM]
+            result: *ZERO_ADDRESS
+          - args: [*pqConsolidationAdapter]
+            result: *ZERO_ADDRESS
         getPausableCount:
           - args: [*circuitBreakerCommittee]
             result: 7
           - args: [*csmCommittee]
-            result: 12
+            result: 10
           - args: [*curatedModuleCommittee]
             result: 5
         isPauserLive:
@@ -6619,6 +6682,17 @@ l1:
         motions: null
         objections: null
         supportsInterface: null
+
+    mevBoostRelayAllowedList:
+      name: Vyper_contract # as verified on Etherscan
+      address: *mevBoostRelayAllowedList
+      checks:
+        get_allowed_list_version: null
+        get_manager: *evmScriptExecutor # Easy Track, dismissed by the vote
+        get_owner: *aragonAgent
+        get_relay_by_uri: null
+        get_relays: null
+        get_relays_amount: null
 
     vaultsAdapter:
       name: VaultsAdapter
@@ -7037,6 +7111,559 @@ l1:
             result: false
 
     # --- Libraries / stateless helpers ---
+
+    # --- Gloas candidates (LIP-43). The live contracts above stay unchanged until the DG proposal is executed ---
+    gloasLidoLocator:
+      name: LidoLocator
+      address: *gloasLidoLocatorImpl
+      checks:
+        accounting: *accounting
+        accountingOracle: *accountingOracle
+        burner: *burner
+        consolidationGateway: *gloasConsolidationGateway
+        coreComponents:
+          - *executionLayerRewardsVault
+          - *oracleReportSanityChecker
+          - *stakingRouter
+          - *aragonAgent
+          - *withdrawalQueueERC721
+          - *withdrawalVault
+        depositSecurityModule: *depositSecurityModule
+        elRewardsVault: *executionLayerRewardsVault
+        lido: *lido
+        operatorGrid: *operatorGrid
+        oracleDaemonConfig: *oracleDaemonConfig
+        oracleReportComponents:
+          - *accountingOracle
+          - *oracleReportSanityChecker
+          - *burner
+          - *withdrawalQueueERC721
+          - *tokenRateNotifier
+          - *stakingRouter
+          - *vaultHub
+        oracleReportSanityChecker: *oracleReportSanityChecker
+        postTokenRebaseReceiver: *tokenRateNotifier
+        predepositGuarantee: *predepositGuarantee
+        lazyOracle: *lazyOracle
+        topUpGateway: *topUpGateway
+        triggerableWithdrawalsGateway: *triggerableWithdrawalsGateway
+        validatorExitDelayVerifier: *gloasValidatorExitDelayVerifier
+        vaultFactory: *stakingVaultFactory
+        stakingRouter: *stakingRouter
+        treasury: *aragonAgent
+        validatorsExitBusOracle: *validatorsExitBusOracle
+        vaultHub: *vaultHub
+        withdrawalQueue: *withdrawalQueueERC721
+        withdrawalVault: *withdrawalVault
+        wstETH: *wstETH
+
+    gloasPredepositGuarantee:
+      name: PredepositGuarantee
+      address: *gloasPredepositGuaranteeImpl
+      checks:
+        PREDEPOSIT_AMOUNT: *ONE_ETH_WEI
+        ACTIVATION_DEPOSIT_AMOUNT: *ACTIVATION_DEPOSIT_AMOUNT
+        MAX_TOPUP_AMOUNT: *MAX_TOPUP_AMOUNT
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        DEFAULT_ADMIN_ROLE: *ZERO_BYTES32
+        DEPOSIT_DOMAIN: *DEPOSIT_DOMAIN
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        GI_PUBKEY_WC_PARENT: *GI_PUBKEY_WC_PARENT
+        GI_STATE_ROOT: *GI_STATE_ROOT
+        MIN_SUPPORTED_WC_VERSION: 1
+        MAX_SUPPORTED_WC_VERSION: 2
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        getResumeSinceTimestamp: *MAX_UINT256
+        isPaused: true
+        claimableRefund: null
+        getRoleAdmin: null
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        nodeOperatorBalance: null
+        nodeOperatorDepositor: null
+        nodeOperatorGuarantor: null
+        pendingActivations: null
+        supportsInterface: null
+        validatePubKeyWCProof: null
+        verifyDepositMessage: null
+        unlockedBalance: null
+        validatorStatus: null
+
+    gloasTopUpGateway:
+      name: TopUpGateway
+      address: *gloasTopUpGatewayImpl
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        GI_STATE_ROOT: *GI_STATE_ROOT
+        MANAGE_LIMITS_ROLE: *MANAGE_LIMITS_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *PAUSE_ROLE
+        RESUME_ROLE: *RESUME_ROLE
+        GENESIS_TIME: *GENESIS_TIME
+        SECONDS_PER_SLOT: *SECONDS_PER_SLOT
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        TOP_UP_ROLE: *TOP_UP_ROLE
+        getLastTopUpTimestamp: 0
+        getMaxRootAge: 0
+        getMaxValidatorsPerTopUp: 0
+        getMinBlockDistance: 0
+        getMinTopUpGwei: 0
+        getResumeSinceTimestamp: 0
+        getTargetBalanceGwei: 0
+        isBlockDistancePassed: true
+        isPaused: false
+        getRoleMemberCount:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: 0
+          - args: [*MANAGE_LIMITS_ROLE]
+            result: 0
+          - args: [*PAUSE_ROLE]
+            result: 0
+          - args: [*RESUME_ROLE]
+            result: 0
+          - args: [*TOP_UP_ROLE]
+            result: 0
+        getRoleMembers:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: []
+        hasRole: null
+        getRoleAdmin: null
+        getRoleMember: null
+        supportsInterface: null
+
+    gloasConsolidationBus:
+      name: ConsolidationBus
+      address: *gloasConsolidationBusImpl
+      checks:
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        MANAGE_ROLE: *MANAGE_ROLE
+        PUBLISH_ROLE: *PUBLISH_ROLE
+        REMOVE_ROLE: *REMOVE_ROLE
+        batchSize: 0
+        executionDelay: 0
+        getConsolidationGateway: *gloasConsolidationGateway # immutable
+        maxGroupsInBatch: 0
+        getRoleMemberCount:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: 0
+          - args: [*MANAGE_ROLE]
+            result: 0
+          - args: [*PUBLISH_ROLE]
+            result: 0
+          - args: [*REMOVE_ROLE]
+            result: 0
+        getRoleMembers:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: []
+        hasRole:
+          - args: [*DEFAULT_ADMIN_ROLE, *aragonAgent]
+            result: false
+        getBatchInfo: null
+        getRoleAdmin: null
+        getRoleMember: null
+        supportsInterface: null
+
+    gloasConsolidationGateway:
+      name: ConsolidationGateway
+      address: *gloasConsolidationGateway
+      checks:
+        ADD_CONSOLIDATION_REQUEST_ROLE: *ADD_CONSOLIDATION_REQUEST_ROLE
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        # cast keccak "lido.ConsolidationGateway.maxConsolidationRequestLimit" — unstructured storage slot
+        CONSOLIDATION_LIMIT_POSITION: "0xdbb01bb6dca1179d47b58b17828e02dd61fb4c11ad515bab6e3e9ce25440d797"
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        CONSOLIDATION_LIMIT_MANAGER_ROLE: *CONSOLIDATION_LIMIT_MANAGER_ROLE
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        GI_PUBKEY_WC_PARENT: *GI_PUBKEY_WC_PARENT
+        GI_STATE_ROOT: *GI_STATE_ROOT
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *PAUSE_ROLE
+        RESUME_ROLE: *RESUME_ROLE
+        getConsolidationRequestLimitFullInfo: [2900, 1, 30, 2900, 2900] # unused so far; the vote sets 2 per frame
+        getResumeSinceTimestamp: 0
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_CONSOLIDATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*CONSOLIDATION_LIMIT_MANAGER_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember:
+        getRoleMemberCount:
+        getRoleMembers:
+        hasRole: null
+        isPaused: false
+        supportsInterface:
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *ADD_CONSOLIDATION_REQUEST_ROLE : [*consolidationBus]
+        *CONSOLIDATION_LIMIT_MANAGER_ROLE : []
+        *PAUSE_ROLE : [*circuitBreaker, *resealManager]
+        *RESUME_ROLE : [*resealManager]
+
+    gloasValidatorExitDelayVerifier:
+      name: ValidatorExitDelayVerifier
+      address: *gloasValidatorExitDelayVerifier
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        CAPELLA_SLOT: *CAPELLA_SLOT
+        FIRST_SUPPORTED_SLOT: *ELECTRA_SLOT
+        GENESIS_TIME: *GENESIS_TIME
+        GI_BLOCK_ROOT_IN_SUMMARY: *GI_BLOCK_ROOT_IN_SUMMARY
+        GI_HISTORICAL_SUMMARIES: *GI_HISTORICAL_SUMMARIES
+        GI_HISTORICAL_SUMMARIES_PRE_GLOAS: *GI_HISTORICAL_SUMMARIES_PRE_GLOAS
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        LOCATOR: *lidoLocator
+        SECONDS_PER_SLOT: *SECONDS_PER_SLOT
+        SHARD_COMMITTEE_PERIOD_IN_SECONDS: *SHARD_COMMITTEE_PERIOD_IN_SECONDS
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        SLOTS_PER_HISTORICAL_ROOT: *SLOTS_PER_HISTORICAL_ROOT
+
+    gloasCsVerifier:
+      name: Verifier
+      address: *gloasCsVerifier
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        CAPELLA_SLOT: *CAPELLA_SLOT
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FIRST_SUPPORTED_SLOT: *ELECTRA_SLOT
+        GI_BALANCES: *GI_BALANCES
+        GI_BALANCES_PRE_GLOAS: *GI_BALANCES_PRE_GLOAS
+        GI_BLOCK_ROOT_IN_SUMMARY: *GI_BLOCK_ROOT_IN_SUMMARY
+        GI_HISTORICAL_SUMMARIES: *GI_HISTORICAL_SUMMARIES
+        GI_HISTORICAL_SUMMARIES_PRE_GLOAS: *GI_HISTORICAL_SUMMARIES_PRE_GLOAS
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        GI_WITHDRAWALS: *GI_WITHDRAWALS
+        GI_WITHDRAWALS_PRE_GLOAS: *GI_WITHDRAWALS_PRE_GLOAS
+        MIN_WITHDRAWAL_RATIO: *CSM_MIN_WITHDRAWAL_RATIO
+        MODULE: *csModule
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        SLOTS_PER_HISTORICAL_ROOT: *SLOTS_PER_HISTORICAL_ROOT
+        GI_BLOCK_ROOTS: *GI_BLOCK_ROOTS
+        GI_BLOCK_ROOTS_PRE_GLOAS: *GI_BLOCK_ROOTS_PRE_GLOAS
+        WITHDRAWAL_ADDRESS: *withdrawalVault
+        WITHDRAWAL_CREDENTIALS: *LIDO_WITHDRAWAL_CREDENTIALS
+        getResumeSinceTimestamp: 0
+        getRoleAdmin:
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*DEFAULT_ADMIN_ROLE]
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*SM_PAUSE_ROLE]
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*SM_RESUME_ROLE]
+        getRoleMember: null
+        getRoleMembers: null
+        getRoleMemberCount: null
+        hasRole: null
+        isPaused: false
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RESUME_ROLE : [*resealManager]
+
+    gloasCsm0x02Verifier:
+      name: Verifier
+      address: *gloasCsm0x02Verifier
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        CAPELLA_SLOT: *CAPELLA_SLOT
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FIRST_SUPPORTED_SLOT: *ELECTRA_SLOT
+        GI_BALANCES: *GI_BALANCES
+        GI_BALANCES_PRE_GLOAS: *GI_BALANCES_PRE_GLOAS
+        GI_BLOCK_ROOT_IN_SUMMARY: *GI_BLOCK_ROOT_IN_SUMMARY
+        GI_HISTORICAL_SUMMARIES: *GI_HISTORICAL_SUMMARIES
+        GI_HISTORICAL_SUMMARIES_PRE_GLOAS: *GI_HISTORICAL_SUMMARIES_PRE_GLOAS
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        GI_WITHDRAWALS: *GI_WITHDRAWALS
+        GI_WITHDRAWALS_PRE_GLOAS: *GI_WITHDRAWALS_PRE_GLOAS
+        MIN_WITHDRAWAL_RATIO: *CSM_MIN_WITHDRAWAL_RATIO
+        MODULE: *csm0x02Module
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        SLOTS_PER_HISTORICAL_ROOT: *SLOTS_PER_HISTORICAL_ROOT
+        GI_BLOCK_ROOTS: *GI_BLOCK_ROOTS
+        GI_BLOCK_ROOTS_PRE_GLOAS: *GI_BLOCK_ROOTS_PRE_GLOAS
+        WITHDRAWAL_ADDRESS: *withdrawalVault
+        WITHDRAWAL_CREDENTIALS: *LIDO_WITHDRAWAL_CREDENTIALS_TYPE_02
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SM_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RESUME_ROLE : [*resealManager]
+
+    gloasCuratedVerifier:
+      name: CuratedVerifier
+      address: *gloasCuratedVerifier
+      checks:
+        BEACON_ROOTS: *eip4788BeaconRootsContract
+        CAPELLA_SLOT: *CAPELLA_SLOT
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        FIRST_SUPPORTED_SLOT: *ELECTRA_SLOT
+        GI_BALANCES: *GI_BALANCES
+        GI_BALANCES_PRE_GLOAS: *GI_BALANCES_PRE_GLOAS
+        GI_BLOCK_ROOT_IN_SUMMARY: *GI_BLOCK_ROOT_IN_SUMMARY
+        GI_HISTORICAL_SUMMARIES: *GI_HISTORICAL_SUMMARIES
+        GI_HISTORICAL_SUMMARIES_PRE_GLOAS: *GI_HISTORICAL_SUMMARIES_PRE_GLOAS
+        GI_VALIDATORS: *GI_VALIDATORS
+        GI_VALIDATORS_PRE_GLOAS: *GI_VALIDATORS_PRE_GLOAS
+        GLOAS_SLOT: *GLOAS_SLOT
+        MODULE: *curatedModule
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *SM_PAUSE_ROLE
+        RESUME_ROLE: *SM_RESUME_ROLE
+        SLOTS_PER_EPOCH: *SLOTS_PER_EPOCH
+        SLOTS_PER_HISTORICAL_ROOT: *SLOTS_PER_HISTORICAL_ROOT
+        GI_BLOCK_ROOTS: *GI_BLOCK_ROOTS
+        GI_BLOCK_ROOTS_PRE_GLOAS: *GI_BLOCK_ROOTS_PRE_GLOAS
+        WITHDRAWAL_ADDRESS: *withdrawalVault
+        WITHDRAWAL_CREDENTIALS: *LIDO_WITHDRAWAL_CREDENTIALS_TYPE_02
+        getResumeSinceTimestamp: 0
+        getRoleAdmin:
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*DEFAULT_ADMIN_ROLE]
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*SM_PAUSE_ROLE]
+          - result: *DEFAULT_ADMIN_ROLE
+            args: [*SM_RESUME_ROLE]
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        isPaused: false
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *SM_PAUSE_ROLE : [*resealManager, *circuitBreaker]
+        *SM_RESUME_ROLE : [*resealManager]
+
+    # --- PQ registration (LIP-46). WithdrawalVault accepts PQ requests only after the DG proposal is executed ---
+    # Roles follow core `0400-deploy-pq-registration` at ee292788b: only the CMC pauses and resumes.
+    pqWithdrawalVault:
+      name: WithdrawalVault
+      address: *pqWithdrawalVaultImpl
+      checks:
+        CONSOLIDATION_GATEWAY: *gloasConsolidationGateway
+        CONSOLIDATION_REQUEST: *consolidationRequestContract
+        LIDO: *lido
+        PQ_REGISTRATION_REQUEST_SETTER: *curatedModuleCommittee
+        PQ_REQUEST_GATEWAY: *pqRequestGateway
+        TREASURY: *aragonAgent
+        TRIGGERABLE_WITHDRAWALS_GATEWAY: *triggerableWithdrawalsGateway
+        WITHDRAWAL_REQUEST: *withdrawalRequestContract
+        getContractVersion: *MAX_UINT256
+        getPQRegistrationRequest: *ZERO_ADDRESS
+        getConsolidationRequestFee: null # dynamic EIP-7251 fee
+        getWithdrawalRequestFee: null # dynamic EIP-7002 fee
+
+    pqRequestGateway:
+      name: PQRequestGateway
+      address: *pqRequestGateway
+      checks:
+        LOCATOR: *lidoLocator
+        ADD_PQ_CONSOLIDATION_REQUEST_ROLE: *ADD_PQ_CONSOLIDATION_REQUEST_ROLE
+        ADD_PQ_REGISTRATION_REQUEST_ROLE: *ADD_PQ_REGISTRATION_REQUEST_ROLE
+        SHUTDOWN_ROLE: *SHUTDOWN_ROLE
+        isShutdown: false
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*SHUTDOWN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_REGISTRATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*ADD_PQ_CONSOLIDATION_REQUEST_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *OZ_PAUSE_ROLE : [*curatedModuleCommittee]
+        *OZ_RESUME_ROLE : [*curatedModuleCommittee]
+        *SHUTDOWN_ROLE : [*circuitBreakerCommittee]
+        *ADD_PQ_REGISTRATION_REQUEST_ROLE :
+          [*pqRegistrationAdapterCSM, *pqRegistrationAdapterCSM0x02, *pqRegistrationAdapterCM]
+        *ADD_PQ_CONSOLIDATION_REQUEST_ROLE : [*pqConsolidationAdapter]
+
+    pqRegistrationAdapterCSM:
+      name: PQRegistrationAdapter
+      address: *pqRegistrationAdapterCSM
+      checks:
+        PQ_REQUEST_GATEWAY: *pqRequestGateway
+        STAKING_MODULE: *csModule
+        SWEEP_THRESHOLD: 32
+        getRegistrant: null # set by node operators
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *OZ_PAUSE_ROLE : [*curatedModuleCommittee]
+        *OZ_RESUME_ROLE : [*curatedModuleCommittee]
+
+    pqRegistrationAdapterCSM0x02:
+      name: PQRegistrationAdapter
+      address: *pqRegistrationAdapterCSM0x02
+      checks:
+        PQ_REQUEST_GATEWAY: *pqRequestGateway
+        STAKING_MODULE: *csm0x02Module
+        SWEEP_THRESHOLD: 2048
+        getRegistrant: null # set by node operators
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *OZ_PAUSE_ROLE : [*curatedModuleCommittee]
+        *OZ_RESUME_ROLE : [*curatedModuleCommittee]
+
+    pqRegistrationAdapterCM:
+      name: PQRegistrationAdapter
+      address: *pqRegistrationAdapterCM
+      checks:
+        PQ_REQUEST_GATEWAY: *pqRequestGateway
+        STAKING_MODULE: *curatedModule
+        SWEEP_THRESHOLD: 8192
+        getRegistrant: null # set by node operators
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *OZ_PAUSE_ROLE : [*curatedModuleCommittee]
+        *OZ_RESUME_ROLE : [*curatedModuleCommittee]
+
+    pqConsolidationAdapter:
+      name: PQConsolidationAdapter
+      address: *pqConsolidationAdapter
+      checks:
+        PQ_REQUEST_GATEWAY: *pqRequestGateway
+        STAKING_MODULE: *curatedModule
+        REGISTER_PQ_CONSOLIDATION_ROLE: *REGISTER_PQ_CONSOLIDATION_ROLE
+        PAUSE_INFINITELY: *MAX_UINT256
+        PAUSE_ROLE: *OZ_PAUSE_ROLE
+        RESUME_ROLE: *OZ_RESUME_ROLE
+        DEFAULT_ADMIN_ROLE: *DEFAULT_ADMIN_ROLE
+        getResumeSinceTimestamp: 0
+        isPaused: false
+        getRoleAdmin:
+          - args: [*DEFAULT_ADMIN_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_PAUSE_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*OZ_RESUME_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+          - args: [*REGISTER_PQ_CONSOLIDATION_ROLE]
+            result: *DEFAULT_ADMIN_ROLE
+        getRoleMember: null
+        getRoleMemberCount: null
+        getRoleMembers: null
+        hasRole: null
+        supportsInterface: null
+      ozAcl:
+        *DEFAULT_ADMIN_ROLE : [*aragonAgent]
+        *OZ_PAUSE_ROLE : [*curatedModuleCommittee]
+        *OZ_RESUME_ROLE : [*curatedModuleCommittee]
+        *REGISTER_PQ_CONSOLIDATION_ROLE : [*curatedModuleCommittee]
 
     beaconChainDepositor:
       name: BeaconChainDepositor
